@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>مدیریت سایت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#14263a;font:16px/1.8 Tahoma,system-ui,sans-serif}
+header{background:#0d2b45;color:#fff;padding:12px 16px;border-bottom:3px solid #c99a3b;font-weight:700}
+main{max-width:760px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e6dcc6;border-radius:14px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;font:inherit;padding:9px;border:1px solid #d8ccb0;border-radius:9px;margin-bottom:8px}
+button,a.btn{font:inherit;border:0;border-radius:20px;padding:7px 16px;background:#0f6e6a;color:#fff;cursor:pointer;margin:0 0 6px 6px;text-decoration:none;display:inline-block}
+button.red{background:#a83232}button.gray,button.tab{background:#6b7785}button.tab.on{background:#0d2b45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats div{text-align:center;margin:0}.stats b{display:block;font-size:24px;color:#0f6e6a}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#6b7785}[hidden]{display:none!important}
+</style></head>
+<body>
+<header>🛠 پنل مدیریت سایت</header>
+<main>
+<form id="login" class="card"><input id="repo" placeholder="username/nlf-site" dir="ltr" required><input type="password" id="pw" placeholder="توکن گیت‌هاب" dir="ltr" required autocomplete="off"><button>ورود</button><br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن محدود (فقط مخزن nlf-site با دسترسی Contents: Read and write)</a></form>
+<div id="app" hidden>
+<div class="stats"><div class="card"><b id="s1">0</b>مطلب</div><div class="card"><b id="s2">0</b>نظر</div><div class="card"><b id="s3">0</b>زبان دارای مطلب</div></div>
+<button class="tab on" data-t="write">نوشتن مطلب</button><button class="tab" data-t="posts">مطالب</button><button class="tab" data-t="comments">نظرات</button><button class="tab" data-t="imp">ورود ترجمه‌ها</button><button class="tab" data-t="settings">تنظیمات</button><button class="gray" id="csv">خروجی نظرات</button><button class="gray" id="out">خروج</button>
+<form id="write" class="card pane">
+<label>زبان<select id="lang"></select></label><label>موضوع<select id="topic"></select></label>
+<input id="title" placeholder="عنوان" maxlength="200" required><textarea id="body" rows="10" placeholder="متن مطلب" maxlength="20000" required></textarea>
+<label><input type="checkbox" id="pub" style="width:auto"> منتشر شود (بدون تیک: پیش‌نویس)</label><br><button>ذخیره</button><button type="button" class="gray" id="new">فرم خالی</button></form>
+<div id="posts" class="pane" hidden></div>
+<form id="settings" class="card pane" hidden><input id="key" placeholder="کلید Web3Forms" dir="ltr"><a href="https://web3forms.com" target="_blank" rel="noopener">دریافت کلید رایگان (نظرات به ایمیل شما می‌آید)</a><br><button>ذخیره</button></form>
+<form id="imp" class="card pane" hidden><label>موضوع<select id="itopic"></select></label><textarea id="ijson" rows="10" dir="ltr" placeholder="متن ترجمه‌هایی که از Claude گرفته‌اید را اینجا بچسبانید" required></textarea><button>انتشار همهٔ زبان‌ها</button></form>
+<div id="comments" class="pane" hidden><input id="search" placeholder="جستجو در نظرات"><form id="addc" class="card"><b>نمایش یک نظر روی سایت</b><small> (متن را از ایمیل دریافتی کپی کنید)</small><input id="cn" placeholder="نام" required dir="auto"><input id="cc" placeholder="کشور" dir="auto"><textarea id="cm" placeholder="متن نظر" required dir="auto"></textarea><textarea id="cr" placeholder="پاسخ شما" dir="auto"></textarea><button>انتشار نظر</button></form><div id="clist"></div></div>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const LANGS={en:"انگلیسی",zh:"چینی",ar:"عربی",fa:"فارسی",es:"اسپانیایی",hi:"هندی",fr:"فرانسوی",pt:"پرتغالی",ru:"روسی",id:"اندونزیایی",tr:"ترکی",ur:"اردو"};
+const TOPICS=["خدا","عدالت خدا","پیامبران","جانشینان پیامبر","معاد","اخبار و سایر"];
+let data={posts:[],comments:[]},editing=0,TOKEN="",REPO="";
+for(const k in LANGS){const o=el("option",LANGS[k]);o.value=k;$("lang").append(o)}
+TOPICS.forEach((t,i)=>{const o=el("option",t);o.value=i;$("topic").append(o)});
+const say=t=>{$("msg").textContent=t};
+async function gh(path,opt={}){
+  const r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+TOKEN,Accept:"application/vnd.github+json"}});
+  if(!r.ok){say(r.status===401?"توکن نادرست یا منقضی است.":r.status===404?"مخزن پیدا نشد یا توکن دسترسی ندارد.":r.status===409?"هم‌زمان تغییر کرده؛ دوباره ذخیره کنید.":"خطای گیت‌هاب "+r.status);throw r}
+  return r.json();
+}
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const enc=s=>{let o="";new TextEncoder().encode(s).forEach(b=>o+=String.fromCharCode(b));return btoa(o)};
+async function read(f){const j=await gh(f);if(j.encoding!=="base64"){say("فایل بیش از حد بزرگ است.");throw 0}return{sha:j.sha,value:JSON.parse(dec(j.content))}}
+async function change(f,fn){const {sha,value}=await read(f);await gh(f,{method:"PUT",body:JSON.stringify({message:"update "+f,sha,content:enc(JSON.stringify(fn(value),null,1))})});say("ذخیره شد. تا چند دقیقهٔ دیگر روی سایت دیده می‌شود.");await load()}
+async function load(){
+  data={posts:(await read("posts.json")).value,comments:(await read("comments.json")).value};
+  $("key").value=(await read("config.json")).value.key||"";
+  $("login").hidden=true;$("app").hidden=false;draw();
+}
+const btn=(t,fn,c)=>{const b=el("button",t,c);b.type="button";b.onclick=fn;return b};
+const date=t=>new Date(t).toLocaleString("fa-IR");
+function draw(){
+  $("s1").textContent=data.posts.length;$("s2").textContent=data.comments.length;$("s3").textContent=new Set(data.posts.map(p=>p.lang)).size;
+  $("posts").replaceChildren(...[...data.posts].sort((a,b)=>b.at-a.at).map(p=>{const d=el("div",null,"card");d.append(el("b",p.title),el("br"),el("small",[LANGS[p.lang],TOPICS[p.topic],p.draft?"پیش‌نویس":"منتشرشده",date(p.at)].join(" · ")),el("br"),
+    btn("ویرایش",()=>{editing=p.id;$("lang").value=p.lang;$("topic").value=p.topic;$("title").value=p.title;$("body").value=p.body;$("pub").checked=!p.draft;tab("write")}),
+    btn("حذف",async()=>{if(confirm("حذف شود؟")){if(editing===p.id)blank();await change("posts.json",v=>v.filter(x=>x.id!==p.id))}},"red"));return d}));
+  drawComments();
+}
+function drawComments(){
+  const s=$("search").value.toLowerCase();
+  $("clist").replaceChildren(...data.comments.filter(c=>(c.name+c.country+c.message).toLowerCase().includes(s)).map(c=>{
+    const d=el("div",null,"card"),m=el("div",c.message,"txt");m.dir="auto";
+    d.append(el("b",c.name+(c.country?" — "+c.country:"")),el("br"),el("small",date(c.at)),m,el("div",c.reply?"↪ "+c.reply:"","txt"),
+      btn("حذف",async()=>{if(confirm("حذف شود؟"))await change("comments.json",v=>v.filter(x=>x.id!==c.id))},"red"));
+    return d}));
+}
+function tab(t){document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+function blank(){editing=0;$("title").value="";$("body").value="";$("pub").checked=false}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("new").onclick=blank;$("search").oninput=drawComments;
+$("login").onsubmit=async e=>{e.preventDefault();say("");REPO=$("repo").value.trim();TOKEN=$("pw").value.trim();await load();$("pw").value=""};
+$("write").onsubmit=async e=>{e.preventDefault();const p={id:editing||Date.now(),lang:$("lang").value,topic:+$("topic").value,title:$("title").value.trim(),body:$("body").value.trim(),draft:!$("pub").checked};
+  await change("posts.json",v=>{const old=v.find(x=>x.id===p.id);return[...v.filter(x=>x.id!==p.id),{...p,at:old?old.at:Date.now()}]});blank()};
+$("addc").onsubmit=async e=>{e.preventDefault();const c={id:Date.now(),at:Date.now(),name:$("cn").value.trim(),country:$("cc").value.trim(),message:$("cm").value.trim(),reply:$("cr").value.trim()};await change("comments.json",v=>[...v,c]);$("addc").reset()};
+$("settings").onsubmit=async e=>{e.preventDefault();const key=$("key").value.trim();await change("config.json",()=>({key}))};
+TOPICS.forEach((t,i)=>{const o=el("option",t);o.value=i;$("itopic").append(o)});
+$("imp").onsubmit=async e=>{e.preventDefault();let list;
+  try{const s=$("ijson").value;list=JSON.parse(s.slice(s.indexOf("["),s.lastIndexOf("]")+1));if(!list.length||!list.every(p=>Object.hasOwn(LANGS,p.lang)&&typeof p.title==="string"&&typeof p.body==="string"&&p.title&&p.body))throw 0}catch(x){say("متن کامل نیست یا درست کپی نشده است.");return}
+  const now=Date.now(),topic=+$("itopic").value;
+  await change("posts.json",v=>[...v,...list.map((p,i)=>({id:now+i,at:now,lang:p.lang,topic,title:p.title,body:p.body}))]);$("ijson").value="";say(list.length+" زبان منتشر شد.")};
+$("out").onclick=()=>location.reload();
+$("csv").onclick=()=>{
+  const cell=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const rows=[["نام","کشور","نظر","پاسخ","تاریخ"],...data.comments.map(c=>[c.name,c.country,c.message,c.reply,date(c.at)])];
+  const a=el("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"}));a.download="comments.csv";a.click();
+};
+
+</script>
+</body></html>
