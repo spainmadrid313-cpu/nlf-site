@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge of Faith</title>
+<meta name="claude:search" content="A twelve-language website introducing five core beliefs from a Shia Muslim view: God, divine justice, prophets, successors of the Prophet, and resurrection. Visitors switch language and send comments.">
+<style>
+:root{--bg:#f7f3ea;--card:#fff;--ink:#14263a;--mute:#5b6b7c;--deep:#0d2b45;--teal:#0f6e6a;--gold:#c99a3b;--line:#e6dcc6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,"PingFang SC","Microsoft YaHei",sans-serif}
+header{position:relative;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;max-width:960px;margin:auto}
+.brand{font-weight:700}select{font:inherit;padding:6px 10px;border-radius:20px;border:1px solid var(--gold);background:#fff;color:var(--deep)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;max-width:960px;margin:auto}
+nav a{white-space:nowrap;color:#fff;text-decoration:none;font-size:14px;padding:3px 12px;border-radius:20px;background:#ffffff1a}
+.hero{text-align:center;color:#fff;padding:56px 20px;background:radial-gradient(circle at 50% 0,var(--teal),var(--deep) 75%)}
+.hero svg{width:120px;height:120px;fill:none;stroke:var(--gold);stroke-width:1.5}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.4}.hero p{opacity:.9;max-width:560px;margin:auto}
+main{max-width:760px;margin:auto;padding:24px 16px}
+section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:24px 20px;margin-bottom:22px;box-shadow:0 8px 24px #0d2b4512;scroll-margin-top:110px}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700}
+h2{color:var(--deep);font-size:24px;margin:8px 0}
+.ayah{direction:rtl;text-align:center;font-family:"Amiri","Scheherazade New","Geeza Pro",serif;font-size:24px;color:var(--teal);background:var(--bg);border-radius:12px;padding:12px;margin:12px 0}
+.ayah small{display:block;font-size:13px;color:var(--mute);direction:ltr}
+ul{padding-inline-start:22px;margin-top:10px}li::marker{color:var(--gold)}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:700;border:0;border-radius:24px;padding:10px 28px;background:var(--teal);color:#fff;cursor:pointer}
+#status{margin-top:10px;font-weight:600}#list div{border-top:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--mute);padding:20px;font-size:14px}
+.post{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.post p,.reply{white-space:pre-wrap;overflow-wrap:anywhere}.reply{color:var(--teal)}
+#langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px 10px;max-width:960px;margin:auto;direction:ltr}#langs button{padding:2px 12px;font-size:14px;font-weight:400;background:#fff;color:var(--deep);border:1px solid var(--gold)}#langs button.on{background:var(--gold);font-weight:700}
+section{scroll-margin-top:12px!important}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="brand">🌍 Bridge of Faith</span></div><div id="langs"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="fa" lang="fa">فارسی</button><button type="button" data-l="es" lang="es">Español</button><button type="button" data-l="hi" lang="hi">हिन्दी</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="pt" lang="pt">Português</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="id" lang="id">Indonesia</button><button type="button" data-l="tr" lang="tr">Türkçe</button><button type="button" data-l="ur" lang="ur">اردو</button></div><nav id="nav"></nav></header>
+<div class="hero"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="18"/><ellipse cx="50" cy="50" rx="8" ry="18"/><path d="M32 50h36"/></svg><h1 id="title"></h1><p id="sub"></p></div>
+<main><div id="topics"></div>
+<section id="comments"><h2 id="ct"></h2><p id="ci"></p>
+<form id="form"><input id="hp" name="website" tabindex="-1" autocomplete="off" style="display:none"><input id="name" maxlength="60" required><input id="country" maxlength="60"><textarea id="msg" rows="5" maxlength="2000" required></textarea><button id="send"></button><p id="status" role="status"></p></form><div id="list"></div></section></main>
+<footer id="foot"></footer>
+<script>
+// topics: [title, intro, point, point, point] · c: comment form texts
+const L={
+en:{n:"English",title:"Five Foundations of Faith",sub:"A friendly space where people of every language can learn, ask and share.",
+topics:[
+["God","The order and beauty of the universe invite us to think about its Creator. Muslims believe in one God who has no partner and no equal.","God is One, eternal and in need of nothing.","He cannot be seen with the eyes and has no body.","He is merciful and close to everyone who calls on Him."],
+["Divine Justice","God is perfectly just and wise. He wrongs no one, not even by the weight of an atom.","No one is asked to do more than they can bear.","Human beings have free will and are responsible for their choices.","Every good deed counts; hardships are not without wisdom."],
+["The Prophets","God sent prophets to guide humanity, teach wisdom and establish justice.","Among the greatest are Noah, Abraham, Moses, Jesus and Muhammad, peace be upon them.","Prophets are truthful, trustworthy and protected from sin.","Muhammad is the final prophet and the Qur’an was revealed to him."],
+["Successors of the Prophet","Shia Muslims believe that after Prophet Muhammad, God appointed Imams to protect and explain his message. Sunni Muslims hold a different view of the succession.","The first Imam is Ali ibn Abi Talib.","There are twelve Imams from the Prophet’s family.","The twelfth, Imam al-Mahdi, is alive in occultation and will appear to fill the world with justice."],
+["Resurrection","Death is not the end. On the Day of Resurrection God will bring all people back to life.","Each person will see the results of their deeds.","Justice that was not completed in this world will be completed there.","This belief gives life hope, meaning and responsibility."]],
+c:["Comments","Your opinion and questions matter to us.","Your name","Your country (optional)","Write your comment or question","Send","Thank you! Your comment was received.","Sorry, your comment could not be sent."],foot:"With respect for people of every faith and nation."},
+zh:{n:"中文",title:"信仰的五大基础",sub:"一个让各种语言的朋友学习、提问和交流的友好空间。",
+topics:[
+["真主","宇宙的秩序与美丽引导我们思考它的创造者。穆斯林相信独一的真主，他没有伙伴，也没有匹敌。","真主是独一的、永恒的，无求于任何事物。","肉眼不能看见他，他没有形体。","他是仁慈的，亲近每一个呼求他的人。"],
+["真主的公正","真主是绝对公正和睿智的，他不亏待任何人一丝一毫。","任何人都不会被要求承担超出能力的事。","人有自由意志，并对自己的选择负责。","每一件善行都有价值，苦难之中也有智慧。"],
+["众先知","真主派遣众先知引导人类、传授智慧、建立公正。","最伟大的先知包括努哈、易卜拉欣、穆萨、尔撒和穆罕默德（愿他们平安）。","先知诚实守信，受保护而不犯罪。","穆罕默德是最后一位先知，《古兰经》降示给他。"],
+["先知的继承人","什叶派穆斯林相信，在先知穆罕默德之后，真主任命了伊玛目来守护和阐释他的使命。逊尼派穆斯林对继承问题持不同看法。","第一位伊玛目是阿里·本·艾比·塔利卜。","十二位伊玛目均来自先知的家族。","第十二位伊玛目马赫迪处于隐遁中，将来会出现，使世界充满公正。"],
+["复活","死亡并不是终点。在复活日，真主将使所有人复生。","每个人都将看到自己行为的结果。","今世未能实现的公正将在那时实现。","这一信仰赋予生命希望、意义和责任。"]],
+c:["留言","我们非常重视您的意见和问题。","您的名字","您的国家（选填）","写下您的意见或问题","发送","谢谢！已收到您的留言。","抱歉，留言发送失败。"],foot:"尊重各个信仰与民族的人们。"},
+ar:{n:"العربية",title:"أصول الإيمان الخمسة",sub:"فضاء ودود يتعلم فيه الناس من كل لغة ويسألون ويتشاركون.",
+topics:[
+["الله","نظام الكون وجماله يدعواننا إلى التفكر في خالقه. يؤمن المسلمون بإله واحد لا شريك له ولا مثيل.","الله واحد أزلي غني عن كل شيء.","لا تدركه الأبصار وليس بجسم.","رحيم قريب ممن يدعوه."],
+["العدل الإلهي","الله عادل حكيم لا يظلم أحدًا ولو مثقال ذرة.","لا يكلف الله نفسًا إلا وسعها.","الإنسان مختار ومسؤول عن أفعاله.","لا يضيع عمل صالح، ولا تخلو الشدائد من حكمة."],
+["الأنبياء","أرسل الله الأنبياء لهداية البشر وتعليم الحكمة وإقامة العدل.","من أعظمهم نوح وإبراهيم وموسى وعيسى ومحمد عليهم السلام.","الأنبياء صادقون أمناء معصومون.","محمد خاتم الأنبياء، وعليه أُنزل القرآن."],
+["خلفاء النبي","يؤمن الشيعة بأن الله عيّن بعد النبي محمد أئمة يحفظون رسالته ويبينونها، ولأهل السنة رأي مختلف في الخلافة.","أول الأئمة علي بن أبي طالب عليه السلام.","الأئمة اثنا عشر من أهل البيت.","الثاني عشر الإمام المهدي حيّ غائب، وسيظهر ليملأ الأرض عدلًا."],
+["المعاد","الموت ليس النهاية، ففي يوم القيامة يبعث الله الناس جميعًا.","يرى كل إنسان نتيجة أعماله.","العدل الذي لم يكتمل في الدنيا يكتمل هناك.","هذا الإيمان يمنح الحياة أملًا ومعنى ومسؤولية."]],
+c:["التعليقات","رأيكم وأسئلتكم تهمنا كثيرًا.","اسمك","بلدك (اختياري)","اكتب تعليقك أو سؤالك","إرسال","شكرًا! وصلنا تعليقك.","عذرًا، تعذر إرسال التعليق."],foot:"مع الاحترام لأتباع كل دين وأبناء كل أمة."},
+fa:{n:"فارسی",title:"پنج اصل ایمان",sub:"فضایی دوستانه برای یادگیری، پرسش و گفت‌وگو به هر زبان.",
+topics:[
+["خدا","نظم و زیبایی جهان ما را به اندیشیدن دربارهٔ آفریدگار فرا می‌خواند. مسلمانان به خدای یگانه‌ای ایمان دارند که شریک و همتا ندارد.","خدا یکتا، ازلی و بی‌نیاز است.","با چشم دیده نمی‌شود و جسم ندارد.","مهربان است و به هر که او را بخواند نزدیک است."],
+["عدالت خدا","خدا عادل و حکیم است و به اندازهٔ ذره‌ای به کسی ستم نمی‌کند.","هیچ‌کس بیش از توانش تکلیف ندارد.","انسان اختیار دارد و مسئول انتخاب خویش است.","هیچ کار نیکی گم نمی‌شود و سختی‌ها بی‌حکمت نیست."],
+["پیامبران الهی","خدا پیامبران را برای هدایت مردم، آموزش حکمت و برپایی عدالت فرستاد.","از بزرگ‌ترین آنان نوح، ابراهیم، موسی، عیسی و محمد علیهم‌السلام هستند.","پیامبران راستگو، امین و معصوم‌اند.","حضرت محمد آخرین پیامبر است و قرآن بر او نازل شد."],
+["جانشینان پیامبر","شیعیان معتقدند خدا پس از پیامبر، امامانی را برای پاسداری و تبیین دین تعیین کرد. اهل سنت دربارهٔ جانشینی نظر دیگری دارند.","امام اول علی بن ابی‌طالب علیه‌السلام است.","دوازده امام از خاندان پیامبرند.","امام دوازدهم، حضرت مهدی، زنده و در غیبت است و جهان را پر از عدل خواهد کرد."],
+["معاد","مرگ پایان نیست؛ در روز قیامت خدا همهٔ انسان‌ها را زنده می‌کند.","هر کس نتیجهٔ کارهای خود را می‌بیند.","عدالتی که در دنیا کامل نشد آنجا کامل می‌شود.","این باور به زندگی امید، معنا و مسئولیت می‌دهد."]],
+c:["نظرات","نظر و پرسش شما برای ما بسیار مهم است.","نام شما","کشور شما (اختیاری)","نظر یا پرسش خود را بنویسید","ارسال","سپاسگزاریم! نظر شما دریافت شد.","متأسفانه نظر ارسال نشد."],foot:"با احترام به پیروان همهٔ ادیان و همهٔ ملت‌ها."},
+es:{n:"Español",title:"Cinco fundamentos de la fe",sub:"Un espacio amable para aprender, preguntar y compartir en cualquier idioma.",
+topics:[
+["Dios","El orden y la belleza del universo nos invitan a pensar en su Creador. Los musulmanes creen en un solo Dios, sin socio ni igual.","Dios es Uno, eterno y no necesita nada.","No puede verse con los ojos y no tiene cuerpo.","Es misericordioso y está cerca de quien lo invoca."],
+["La justicia divina","Dios es justo y sabio; no perjudica a nadie ni en el peso de un átomo.","A nadie se le exige más de lo que puede soportar.","El ser humano es libre y responsable de sus actos.","Toda buena obra cuenta y las dificultades tienen sabiduría."],
+["Los profetas","Dios envió profetas para guiar, enseñar sabiduría y establecer la justicia.","Entre los mayores están Noé, Abraham, Moisés, Jesús y Muhammad, la paz sea con ellos.","Los profetas son veraces, fiables y protegidos del pecado.","Muhammad es el último profeta y a él fue revelado el Corán."],
+["Los sucesores del Profeta","Los musulmanes chiíes creen que Dios designó imames para proteger y explicar el mensaje. Los suníes tienen otra visión de la sucesión.","El primer imam es Ali ibn Abi Talib.","Son doce imames de la familia del Profeta.","El duodécimo, el Mahdi, vive oculto y aparecerá para llenar el mundo de justicia."],
+["La resurrección","La muerte no es el final: el Día de la Resurrección Dios devolverá la vida a todos.","Cada persona verá el resultado de sus obras.","La justicia incompleta en este mundo se completará allí.","Esta fe da esperanza, sentido y responsabilidad."]],
+c:["Comentarios","Tu opinión y tus preguntas son muy importantes.","Tu nombre","Tu país (opcional)","Escribe tu comentario o pregunta","Enviar","¡Gracias! Recibimos tu comentario.","No se pudo enviar el comentario."],foot:"Con respeto a personas de toda fe y nación."},
+hi:{n:"हिन्दी",title:"आस्था के पाँच आधार",sub:"हर भाषा के लोगों के लिए सीखने, पूछने और साझा करने का स्थान।",
+topics:[
+["ईश्वर","ब्रह्मांड की व्यवस्था और सुंदरता हमें उसके रचयिता पर विचार करने को बुलाती है। मुसलमान एक ईश्वर को मानते हैं जिसका कोई साझीदार या समकक्ष नहीं।","ईश्वर एक, शाश्वत और किसी का मोहताज नहीं है।","उसे आँखों से नहीं देखा जा सकता और उसका कोई शरीर नहीं।","वह दयालु है और पुकारने वाले के निकट है।"],
+["ईश्वरीय न्याय","ईश्वर न्यायी और बुद्धिमान है; वह किसी पर कण भर भी अत्याचार नहीं करता।","किसी पर उसकी क्षमता से अधिक भार नहीं डाला जाता।","मनुष्य को चुनने की स्वतंत्रता है और वह अपने कर्मों का उत्तरदायी है।","हर भलाई का महत्व है और कठिनाइयों में भी हिकमत है।"],
+["ईश्वरीय पैग़ंबर","ईश्वर ने मार्गदर्शन, ज्ञान और न्याय के लिए पैग़ंबर भेजे।","महानतम पैग़ंबरों में नूह, इब्राहीम, मूसा, ईसा और मुहम्मद (उन पर शांति हो) हैं।","पैग़ंबर सच्चे, विश्वसनीय और पाप से सुरक्षित होते हैं।","मुहम्मद अंतिम पैग़ंबर हैं और उन पर क़ुरआन उतरा।"],
+["पैग़ंबर के उत्तराधिकारी","शिया मुसलमान मानते हैं कि ईश्वर ने संदेश की रक्षा और व्याख्या के लिए इमाम नियुक्त किए। उत्तराधिकार पर सुन्नी मुसलमानों का मत अलग है।","पहले इमाम अली इब्न अबी तालिब हैं।","पैग़ंबर के परिवार से बारह इमाम हैं।","बारहवें इमाम महदी जीवित और ओझल हैं; वे प्रकट होकर संसार को न्याय से भर देंगे।"],
+["क़यामत में पुनर्जीवन","मृत्यु अंत नहीं है; क़यामत के दिन ईश्वर सबको फिर जीवित करेगा।","हर व्यक्ति अपने कर्मों का परिणाम देखेगा।","जो न्याय इस संसार में अधूरा रहा वह वहाँ पूरा होगा।","यह विश्वास जीवन को आशा, अर्थ और ज़िम्मेदारी देता है।"]],
+c:["टिप्पणियाँ","आपकी राय और प्रश्न हमारे लिए बहुत महत्वपूर्ण हैं।","आपका नाम","आपका देश (वैकल्पिक)","अपनी टिप्पणी या प्रश्न लिखें","भेजें","धन्यवाद! आपकी टिप्पणी मिल गई।","क्षमा करें, टिप्पणी नहीं भेजी जा सकी।"],foot:"हर धर्म और राष्ट्र के लोगों के प्रति सम्मान के साथ।"},
+fr:{n:"Français",title:"Cinq fondements de la foi",sub:"Un espace amical pour apprendre, questionner et partager dans toutes les langues.",
+topics:[
+["Dieu","L’ordre et la beauté de l’univers nous invitent à penser à son Créateur. Les musulmans croient en un Dieu unique, sans associé ni égal.","Dieu est Un, éternel et n’a besoin de rien.","Les yeux ne peuvent le voir et il n’a pas de corps.","Il est miséricordieux et proche de qui l’invoque."],
+["La justice divine","Dieu est juste et sage ; il ne lèse personne, pas même du poids d’un atome.","Nul n’est chargé au-delà de sa capacité.","L’être humain est libre et responsable de ses choix.","Chaque bonne action compte et les épreuves ont leur sagesse."],
+["Les prophètes","Dieu a envoyé des prophètes pour guider, enseigner la sagesse et établir la justice.","Parmi les plus grands : Noé, Abraham, Moïse, Jésus et Muhammad, que la paix soit sur eux.","Les prophètes sont véridiques, dignes de confiance et préservés du péché.","Muhammad est le dernier prophète et le Coran lui fut révélé."],
+["Les successeurs du Prophète","Les musulmans chiites croient que Dieu a désigné des imams pour préserver et expliquer le message. Les sunnites voient la succession autrement.","Le premier imam est Ali ibn Abi Talib.","Douze imams sont issus de la famille du Prophète.","Le douzième, le Mahdi, vit en occultation et apparaîtra pour emplir le monde de justice."],
+["La résurrection","La mort n’est pas la fin : au Jour de la Résurrection, Dieu redonnera vie à tous.","Chacun verra le résultat de ses actes.","La justice inachevée ici-bas y sera accomplie.","Cette foi donne espoir, sens et responsabilité."]],
+c:["Commentaires","Votre avis et vos questions comptent beaucoup.","Votre nom","Votre pays (facultatif)","Écrivez votre commentaire ou question","Envoyer","Merci ! Votre commentaire a été reçu.","Désolé, l’envoi a échoué."],foot:"Avec respect pour les personnes de toute foi et de toute nation."},
+pt:{n:"Português",title:"Cinco fundamentos da fé",sub:"Um espaço amigável para aprender, perguntar e partilhar em qualquer língua.",
+topics:[
+["Deus","A ordem e a beleza do universo convidam-nos a pensar no seu Criador. Os muçulmanos creem num só Deus, sem parceiro nem igual.","Deus é Único, eterno e de nada necessita.","Não pode ser visto pelos olhos e não tem corpo.","É misericordioso e está perto de quem o invoca."],
+["A justiça divina","Deus é justo e sábio; não prejudica ninguém nem no peso de um átomo.","A ninguém se exige além da sua capacidade.","O ser humano é livre e responsável pelas suas escolhas.","Toda boa ação conta e as dificuldades têm sabedoria."],
+["Os profetas","Deus enviou profetas para guiar, ensinar sabedoria e estabelecer a justiça.","Entre os maiores estão Noé, Abraão, Moisés, Jesus e Muhammad, que a paz esteja com eles.","Os profetas são verdadeiros, confiáveis e protegidos do pecado.","Muhammad é o último profeta e a ele foi revelado o Alcorão."],
+["Os sucessores do Profeta","Os muçulmanos xiitas creem que Deus designou imames para guardar e explicar a mensagem. Os sunitas têm outra visão da sucessão.","O primeiro imame é Ali ibn Abi Talib.","São doze imames da família do Profeta.","O décimo segundo, o Mahdi, vive oculto e aparecerá para encher o mundo de justiça."],
+["A ressurreição","A morte não é o fim: no Dia da Ressurreição, Deus devolverá a vida a todos.","Cada pessoa verá o resultado dos seus atos.","A justiça incompleta neste mundo completar-se-á lá.","Esta fé dá esperança, sentido e responsabilidade."]],
+c:["Comentários","A sua opinião e as suas perguntas são muito importantes.","O seu nome","O seu país (opcional)","Escreva o seu comentário ou pergunta","Enviar","Obrigado! Recebemos o seu comentário.","Não foi possível enviar o comentário."],foot:"Com respeito por pessoas de todas as crenças e nações."},
+ru:{n:"Русский",title:"Пять основ веры",sub:"Дружелюбное пространство, где на любом языке можно учиться, спрашивать и делиться.",
+topics:[
+["Бог","Порядок и красота вселенной побуждают думать о её Творце. Мусульмане верят в единого Бога, у которого нет сотоварищей и равных.","Бог един, вечен и ни в чём не нуждается.","Его нельзя увидеть глазами, и у Него нет тела.","Он милостив и близок к каждому, кто взывает к Нему."],
+["Божья справедливость","Бог справедлив и мудр и не обижает никого даже на вес пылинки.","Никто не обязан делать больше, чем в его силах.","Человек свободен в выборе и отвечает за него.","Каждое доброе дело важно, а в трудностях есть мудрость."],
+["Пророки","Бог посылал пророков, чтобы вести людей, учить мудрости и утверждать справедливость.","Среди величайших — Ной, Авраам, Моисей, Иисус и Мухаммад, мир им.","Пророки правдивы, надёжны и защищены от греха.","Мухаммад — последний пророк, и ему был ниспослан Коран."],
+["Преемники Пророка","Мусульмане-шииты верят, что Бог назначил имамов хранить и разъяснять послание. Сунниты иначе смотрят на преемственность.","Первый имам — Али ибн Абу Талиб.","Двенадцать имамов происходят из семьи Пророка.","Двенадцатый, Махди, жив, скрыт и явится, чтобы наполнить мир справедливостью."],
+["Воскресение","Смерть — не конец: в День воскресения Бог оживит всех людей.","Каждый увидит плоды своих дел.","Справедливость, не завершённая в этом мире, свершится там.","Эта вера даёт надежду, смысл и ответственность."]],
+c:["Отзывы","Ваше мнение и вопросы очень важны для нас.","Ваше имя","Ваша страна (необязательно)","Напишите отзыв или вопрос","Отправить","Спасибо! Ваш отзыв получен.","Не удалось отправить отзыв."],foot:"С уважением к людям всех вер и народов."},
+id:{n:"Bahasa Indonesia",title:"Lima Dasar Keimanan",sub:"Ruang yang ramah untuk belajar, bertanya, dan berbagi dalam bahasa apa pun.",
+topics:[
+["Tuhan","Keteraturan dan keindahan alam semesta mengajak kita merenungkan Penciptanya. Umat Islam beriman kepada Tuhan Yang Esa tanpa sekutu dan tandingan.","Allah Maha Esa, kekal, dan tidak membutuhkan apa pun.","Ia tidak dapat dilihat mata dan tidak berjasad.","Ia Maha Pengasih dan dekat dengan siapa pun yang berdoa."],
+["Keadilan Tuhan","Allah Maha Adil dan Bijaksana; Ia tidak menzalimi siapa pun walau seberat zarah.","Tak seorang pun dibebani melebihi kemampuannya.","Manusia bebas memilih dan bertanggung jawab atas pilihannya.","Setiap kebaikan bernilai dan setiap ujian mengandung hikmah."],
+["Para Nabi","Allah mengutus para nabi untuk membimbing manusia, mengajarkan hikmah, dan menegakkan keadilan.","Di antara yang terbesar: Nuh, Ibrahim, Musa, Isa, dan Muhammad, semoga damai atas mereka.","Para nabi jujur, tepercaya, dan terjaga dari dosa.","Muhammad adalah nabi terakhir penerima Al-Qur’an."],
+["Penerus Nabi","Muslim Syiah meyakini bahwa Allah menetapkan para Imam untuk menjaga dan menjelaskan risalah. Muslim Sunni berpandangan berbeda tentang kepemimpinan setelah Nabi.","Imam pertama adalah Ali bin Abi Thalib.","Ada dua belas Imam dari keluarga Nabi.","Imam kedua belas, Al-Mahdi, hidup dalam kegaiban dan akan muncul memenuhi dunia dengan keadilan."],
+["Kebangkitan","Kematian bukan akhir: pada Hari Kiamat Allah akan menghidupkan kembali semua manusia.","Setiap orang akan melihat hasil perbuatannya.","Keadilan yang belum tuntas di dunia akan disempurnakan di sana.","Keyakinan ini memberi harapan, makna, dan tanggung jawab."]],
+c:["Komentar","Pendapat dan pertanyaan Anda sangat penting bagi kami.","Nama Anda","Negara Anda (opsional)","Tulis komentar atau pertanyaan","Kirim","Terima kasih! Komentar Anda diterima.","Maaf, komentar tidak terkirim."],foot:"Dengan hormat kepada semua pemeluk agama dan bangsa."},
+tr:{n:"Türkçe",title:"İmanın Beş Temeli",sub:"Her dilden insanın öğrenip sorabileceği ve paylaşabileceği dostça bir alan.",
+topics:[
+["Allah","Evrendeki düzen ve güzellik bizi Yaratıcıyı düşünmeye çağırır. Müslümanlar ortağı ve dengi olmayan tek Allah’a inanır.","Allah birdir, ezelîdir ve hiçbir şeye muhtaç değildir.","Gözle görülmez ve cismi yoktur.","Merhametlidir ve O’na yakaran herkese yakındır."],
+["İlahi Adalet","Allah adil ve hikmet sahibidir; kimseye zerre kadar haksızlık etmez.","Hiç kimseye gücünden fazlası yüklenmez.","İnsan özgür iradeye sahiptir ve seçimlerinden sorumludur.","Her iyilik değerlidir, zorluklar da hikmetsiz değildir."],
+["Peygamberler","Allah insanlara yol göstermek, hikmet öğretmek ve adaleti kurmak için peygamberler gönderdi.","En büyükleri arasında Nuh, İbrahim, Musa, İsa ve Muhammed (selam onlara) vardır.","Peygamberler doğru, güvenilir ve günahtan korunmuştur.","Muhammed son peygamberdir; Kur’an ona indirilmiştir."],
+["Peygamberin Halefleri","Şii Müslümanlar, Allah’ın mesajı korumak ve açıklamak için İmamlar tayin ettiğine inanır. Sünni Müslümanların halifelik görüşü farklıdır.","İlk İmam Ali bin Ebu Talib’dir.","Peygamber ailesinden on iki İmam vardır.","On ikinci İmam Mehdi gaybettedir ve dünyayı adaletle doldurmak üzere zuhur edecektir."],
+["Yeniden Diriliş","Ölüm son değildir: Kıyamet Günü Allah herkesi yeniden diriltecektir.","Herkes yaptıklarının sonucunu görecektir.","Dünyada tamamlanmayan adalet orada tamamlanacaktır.","Bu inanç hayata umut, anlam ve sorumluluk verir."]],
+c:["Yorumlar","Görüşleriniz ve sorularınız bizim için çok önemli.","Adınız","Ülkeniz (isteğe bağlı)","Yorumunuzu veya sorunuzu yazın","Gönder","Teşekkürler! Yorumunuz alındı.","Üzgünüz, yorum gönderilemedi."],foot:"Her inançtan ve milletten insana saygıyla."},
+ur:{n:"اردو",title:"ایمان کی پانچ بنیادیں",sub:"ہر زبان کے لوگوں کے لیے سیکھنے، پوچھنے اور بات کرنے کی دوستانہ جگہ۔",
+topics:[
+["خدا","کائنات کا نظم اور حسن ہمیں اس کے خالق پر غور کی دعوت دیتا ہے۔ مسلمان ایک خدا پر ایمان رکھتے ہیں جس کا کوئی شریک اور ہمسر نہیں۔","خدا ایک، ہمیشہ سے اور بے نیاز ہے۔","آنکھیں اسے نہیں دیکھ سکتیں اور اس کا کوئی جسم نہیں۔","وہ مہربان ہے اور پکارنے والے کے قریب ہے۔"],
+["عدلِ الٰہی","خدا عادل اور حکیم ہے، کسی پر ذرہ برابر ظلم نہیں کرتا۔","کسی پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالا جاتا۔","انسان بااختیار ہے اور اپنے فیصلوں کا ذمہ دار ہے۔","ہر نیکی کی قدر ہے اور مشکلات حکمت سے خالی نہیں۔"],
+["انبیائے کرام","خدا نے ہدایت، حکمت اور عدل کے قیام کے لیے انبیاء بھیجے۔","بڑے انبیاء میں نوح، ابراہیم، موسیٰ، عیسیٰ اور محمد علیہم السلام شامل ہیں۔","انبیاء سچے، امین اور معصوم ہوتے ہیں۔","حضرت محمد آخری نبی ہیں اور ان پر قرآن نازل ہوا۔"],
+["رسول کے جانشین","شیعہ مسلمان مانتے ہیں کہ خدا نے پیغام کی حفاظت اور تشریح کے لیے امام مقرر کیے۔ جانشینی کے بارے میں اہلِ سنت کی رائے مختلف ہے۔","پہلے امام علی بن ابی طالب علیہ السلام ہیں۔","اہلِ بیت سے بارہ امام ہیں۔","بارہویں امام مہدی زندہ اور غیبت میں ہیں اور دنیا کو عدل سے بھر دیں گے۔"],
+["قیامت","موت اختتام نہیں؛ قیامت کے دن خدا سب کو دوبارہ زندہ کرے گا۔","ہر شخص اپنے اعمال کا نتیجہ دیکھے گا۔","دنیا میں ادھورا رہنے والا انصاف وہاں پورا ہوگا۔","یہ عقیدہ زندگی کو امید، مقصد اور ذمہ داری دیتا ہے۔"]],
+c:["آراء","آپ کی رائے اور سوالات ہمارے لیے بہت اہم ہیں۔","آپ کا نام","آپ کا ملک (اختیاری)","اپنی رائے یا سوال لکھیں","بھیجیں","شکریہ! آپ کی رائے موصول ہوگئی۔","معذرت، رائے نہیں بھیجی جا سکی۔"],foot:"ہر مذہب اور قوم کے لوگوں کے احترام کے ساتھ۔"}
+};
+</script>
+<script>
+// برای دریافت نظرات روی هاست خودتان: کلید رایگان web3forms.com را بین دو گیومه بگذارید
+const AYAT=[["قُلْ هُوَ اللَّهُ أَحَدٌ","112:1"],["إِنَّ اللَّهَ لَا يَظْلِمُ مِثْقَالَ ذَرَّةٍ","4:40"],["لَقَدْ أَرْسَلْنَا رُسُلَنَا بِالْبَيِّنَاتِ","57:25"],["إِنَّمَا وَلِيُّكُمُ اللَّهُ وَرَسُولُهُ وَالَّذِينَ آمَنُوا","5:55"],["وَأَنَّ اللَّهَ يَبْعَثُ مَن فِي الْقُبُورِ","22:7"]];
+const $=id=>document.getElementById(id);
+let cur="en",seq=0;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function render(code){
+  cur=L[code]?code:"en";const d=L[cur];
+  document.documentElement.lang=cur;document.documentElement.dir=["ar","fa","ur"].includes(cur)?"rtl":"ltr";
+  $("title").textContent=d.title;$("sub").textContent=d.sub;
+  $("nav").replaceChildren();$("topics").replaceChildren();
+  d.topics.forEach((t,i)=>{
+    const a=el("a",t[0]);a.href="#t"+i;$("nav").append(a);
+    const s=el("section");s.id="t"+i;
+    const ay=el("p",AYAT[i][0],"ayah");ay.lang="ar";ay.append(el("small","Qur’an "+AYAT[i][1]));
+    const u=el("ul");t.slice(2).forEach(k=>u.append(el("li",k)));
+    s.append(el("span",String(i+1),"num"),el("h2",t[0]),ay,el("p",t[1]),u);$("topics").append(s);
+  });
+  const c=d.c;const a=el("a","💬 "+c[0]);a.href="#comments";$("nav").append(a);
+  $("ct").textContent=c[0];$("ci").textContent=c[1];
+  $("name").placeholder=c[2];$("country").placeholder=c[3];$("msg").placeholder=c[4];
+  $("send").textContent=c[5];$("foot").textContent=d.foot;$("status").textContent="";
+  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===cur));
+  loadPosts();
+  try{localStorage.setItem("lang",cur)}catch(e){}
+}
+let start="en";try{start=localStorage.getItem("lang")||"en"}catch(e){}
+render(start);
+document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>render(b.dataset.l));
+const getJSON=async f=>(await fetch(f+"?t="+Date.now())).json();
+async function loadPosts(){
+  const n=++seq;
+  try{
+    const rows=(await getJSON("posts.json")).filter(p=>p.lang===cur&&!p.draft).sort((a,b)=>b.at-a.at);if(n!==seq)return;
+    document.querySelectorAll(".post").forEach(e=>e.remove());$("news")?.remove();
+    rows.forEach(p=>{
+      const d=el("article","","post");d.append(el("h3",p.title),el("p",p.body));
+      let box=$("t"+p.topic)||$("news");
+      if(!box){box=el("section");box.id="news";$("topics").append(box)}
+      box.append(d);
+    });
+  }catch(e){}
+}
+async function loadComments(){
+  try{
+    const rows=(await getJSON("comments.json")).sort((a,b)=>b.at-a.at);
+    $("list").replaceChildren(...rows.map(r=>{const d=el("div");d.append(el("b",r.name+(r.country?" — "+r.country:"")),el("br"),document.createTextNode(r.message));if(r.reply)d.append(el("p","↪ "+r.reply,"reply"));return d}));
+  }catch(e){}
+}
+$("form").onsubmit=async e=>{
+  e.preventDefault();const c=L[cur].c,name=$("name").value.trim(),message=$("msg").value.trim();
+  if(!name||!message||$("hp").value)return;$("send").disabled=true;
+  try{
+    const {key}=await getJSON("config.json");if(!key)throw 0;
+    const f=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")",name,country:$("country").value.trim(),message}).forEach(([k,v])=>f.append(k,v));
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:f});if(!(await r.json()).success)throw 0;
+    $("form").reset();$("status").textContent=c[6];
+  }catch(x){$("status").textContent=c[7]}
+  $("send").disabled=false;
+};
+loadComments();
+</script>
+</body></html>
