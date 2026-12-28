@@ -10,21 +10,26 @@ button,a.btn{font:inherit;border:0;border-radius:20px;padding:7px 16px;backgroun
 button.red{background:#a83232}button.gray,button.tab{background:#6b7785}button.tab.on{background:#0d2b45}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stats div{text-align:center;margin:0}.stats b{display:block;font-size:24px;color:#0f6e6a}
 .txt{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#6b7785}[hidden]{display:none!important}
+details{border:1px solid #e6dcc6;border-radius:10px;padding:6px 10px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}
 </style></head>
 <body>
 <header>🛠 پنل مدیریت سایت</header>
 <main>
 <form id="login" class="card"><input id="repo" placeholder="username/nlf-site" dir="ltr" required><input type="password" id="pw" placeholder="توکن گیت‌هاب" dir="ltr" required autocomplete="off"><button>ورود</button><br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن محدود (فقط مخزن nlf-site با دسترسی Contents: Read and write)</a></form>
 <div id="app" hidden>
-<div class="stats"><div class="card"><b id="s1">0</b>مطلب</div><div class="card"><b id="s2">0</b>نظر</div><div class="card"><b id="s3">0</b>زبان دارای مطلب</div></div>
-<button class="tab on" data-t="write">نوشتن مطلب</button><button class="tab" data-t="posts">مطالب</button><button class="tab" data-t="comments">نظرات</button><button class="tab" data-t="imp">ورود ترجمه‌ها</button><button class="tab" data-t="settings">تنظیمات</button><button class="gray" id="csv">خروجی نظرات</button><button class="gray" id="out">خروج</button>
+<div class="stats"><div class="card"><b id="s1">0</b>مقاله</div><div class="card"><b id="s2">0</b>نظر</div><div class="card"><b id="s3">0</b>زبان دارای مطلب</div></div>
+<button class="tab on" data-t="write">مقالهٔ ۱۲ زبانه</button><button class="tab" data-t="posts">مطالب</button><button class="tab" data-t="comments">نظرات</button><button class="tab" data-t="settings">تنظیمات</button><button class="gray" id="csv">خروجی نظرات</button><button class="gray" id="out">خروج</button>
 <form id="write" class="card pane">
-<label>زبان<select id="lang"></select></label><label>موضوع<select id="topic"></select></label>
-<input id="title" placeholder="عنوان" maxlength="200" required><textarea id="body" rows="10" placeholder="متن مطلب" maxlength="20000" required></textarea>
-<label><input type="checkbox" id="pub" style="width:auto"> منتشر شود (بدون تیک: پیش‌نویس)</label><br><button>ذخیره</button><button type="button" class="gray" id="new">فرم خالی</button></form>
+<b id="mode">مقالهٔ تازه (۱۲ زبان)</b>
+<details><summary>🌐 ترجمه بدون Claude</summary><p>۱) عنوان و متن را در بخش «فارسی» بنویسید.<br>۲) یکی از این دو راه را بروید:</p>
+<p><b>راه اول (بهتر): با یک هوش مصنوعی دیگر.</b> دکمه را بزنید، درخواست کپی می‌شود. آن را در یکی از سایت‌ها بچسبانید، پاسخ را کپی کنید و در «چسباندن ترجمه‌ها» بگذارید.</p>
+<button type="button" id="ask">کپی درخواست ترجمه</button><br><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://chat.deepseek.com" target="_blank" rel="noopener">DeepSeek</a><textarea id="askbox" rows="5" hidden readonly></textarea>
+<p><b>راه دوم: گوگل ترنسلیت.</b> هر زبان را باز کنید و دکمهٔ «گوگل ترنسلیت» را بزنید. ترجمه را کپی کنید و در خانه‌های همان زبان بچسبانید. ترجمهٔ ماشینی متن دینی خطا دارد؛ آیه‌ها و نام‌ها را بررسی کنید.</p></details>
+<details><summary>📋 چسباندن ترجمه‌ها یک‌جا</summary><textarea id="ijson" rows="6" dir="ltr" placeholder="متنی که از Claude گرفته‌اید را اینجا بچسبانید"></textarea><button type="button" id="fill">هر زبان به جای خودش برود</button></details>
+<label>موضوع<select id="topic"></select></label><div id="fields"></div>
+<label><input type="checkbox" id="pub" style="width:auto"> منتشر شود (بدون تیک: پیش‌نویس)</label><br><button>ذخیرهٔ همهٔ زبان‌ها</button><button type="button" class="gray" id="new">مقالهٔ تازه</button></form>
 <div id="posts" class="pane" hidden></div>
 <form id="settings" class="card pane" hidden><input id="key" placeholder="کلید Web3Forms" dir="ltr"><a href="https://web3forms.com" target="_blank" rel="noopener">دریافت کلید رایگان (نظرات به ایمیل شما می‌آید)</a><br><button>ذخیره</button></form>
-<form id="imp" class="card pane" hidden><label>موضوع<select id="itopic"></select></label><textarea id="ijson" rows="10" dir="ltr" placeholder="متن ترجمه‌هایی که از Claude گرفته‌اید را اینجا بچسبانید" required></textarea><button>انتشار همهٔ زبان‌ها</button></form>
 <div id="comments" class="pane" hidden><input id="search" placeholder="جستجو در نظرات"><form id="addc" class="card"><b>نمایش یک نظر روی سایت</b><small> (متن را از ایمیل دریافتی کپی کنید)</small><input id="cn" placeholder="نام" required dir="auto"><input id="cc" placeholder="کشور" dir="auto"><textarea id="cm" placeholder="متن نظر" required dir="auto"></textarea><textarea id="cr" placeholder="پاسخ شما" dir="auto"></textarea><button>انتشار نظر</button></form><div id="clist"></div></div>
 </div>
 <p id="msg" role="status"></p>
@@ -32,9 +37,23 @@ button.red{background:#a83232}button.gray,button.tab{background:#6b7785}button.t
 <script>
 const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const LANGS={en:"انگلیسی",zh:"چینی",ar:"عربی",fa:"فارسی",es:"اسپانیایی",hi:"هندی",fr:"فرانسوی",pt:"پرتغالی",ru:"روسی",id:"اندونزیایی",tr:"ترکی",ur:"اردو"};
-const TOPICS=["خدا","عدالت خدا","پیامبران","جانشینان پیامبر","معاد","اخبار و سایر"];
-let data={posts:[],comments:[]},editing=0,TOKEN="",REPO="";
-for(const k in LANGS){const o=el("option",LANGS[k]);o.value=k;$("lang").append(o)}
+const TOPICS=["خدا","عدالت خدا","پیامبران","جانشینان پیامبر","معاد","اخبار و سایر","معنویت","اخلاق و زندگی","دوستی و گفت‌وگو"];
+let data={posts:[],comments:[]},editing="",TOKEN="",REPO="";
+for(const k in LANGS){
+  const d=el("details");d.id="d-"+k;const s=el("summary",LANGS[k]),t=el("input"),x=el("textarea");
+  t.id="t-"+k;t.placeholder="عنوان";t.maxLength=200;x.id="b-"+k;x.rows=8;x.maxLength=20000;x.placeholder="متن (هر بخش: یک خط عنوان، سپس متن، سپس یک خط خالی)";
+  t.dir=x.dir=["ar","fa","ur"].includes(k)?"rtl":"ltr";t.oninput=x.oninput=mark;d.append(s,t,x);
+  if(k!=="fa"){const g=el("button","گوگل ترنسلیت","gray");g.type="button";g.onclick=()=>google(k);d.append(g)}$("fields").append(d)}
+const persian=()=>{const t=$("t-fa").value.trim(),b=$("b-fa").value.trim();if(!t||!b){say("اول عنوان و متن فارسی را در بخش «فارسی» بنویسید.");return null}return{t,b}};
+const copy=s=>navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject();
+function google(k){const f=persian();if(!f)return;const text=f.t+"\n\n"+f.b,url="https://translate.google.com/?sl=fa&tl="+(k==="zh"?"zh-CN":k)+"&op=translate",long=encodeURIComponent(text).length>6000;
+  copy(text).then(()=>say(long?"متن فارسی کپی شد؛ در گوگل ترنسلیت بچسبانید. متن‌های بلند را تکه‌تکه ترجمه کنید.":"متن فارسی کپی شد."),()=>{if(long)say("متن فارسی را دستی کپی کنید.")});
+  window.open(url+(long?"":"&text="+encodeURIComponent(text)),"_blank","noopener")}
+function mark(){for(const k in LANGS)$("d-"+k).firstChild.textContent=($("t-"+k).value.trim()&&$("b-"+k).value.trim()?"✅ ":"⬜ ")+LANGS[k]}
+// همان گروه‌بندی سایت: همهٔ زبان‌های یک مقاله یک کلید دارند
+const gkey=p=>p.id<10000?(p.topic<5?"t"+p.topic:"x"+Math.floor(p.id/100)):"g"+p.at+"-"+p.topic;
+const groups=()=>{const m=new Map();data.posts.forEach(p=>{const k=gkey(p);if(!m.has(k))m.set(k,[]);m.get(k).push(p)});return[...m]};
+mark();
 TOPICS.forEach((t,i)=>{const o=el("option",t);o.value=i;$("topic").append(o)});
 const say=t=>{$("msg").textContent=t};
 async function gh(path,opt={}){
@@ -44,7 +63,10 @@ async function gh(path,opt={}){
 }
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
 const enc=s=>{let o="";new TextEncoder().encode(s).forEach(b=>o+=String.fromCharCode(b));return btoa(o)};
-async function read(f){const j=await gh(f);if(j.encoding!=="base64"){say("فایل بیش از حد بزرگ است.");throw 0}return{sha:j.sha,value:JSON.parse(dec(j.content))}}
+async function read(f){const j=await gh(f);
+  if(j.encoding==="base64")return{sha:j.sha,value:JSON.parse(dec(j.content))};
+  const r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+f,{cache:"no-store",headers:{Authorization:"Bearer "+TOKEN,Accept:"application/vnd.github.raw+json"}});
+  if(!r.ok){say("خواندن فایل ناموفق بود.");throw r}return{sha:j.sha,value:await r.json()}}
 async function change(f,fn){const {sha,value}=await read(f);await gh(f,{method:"PUT",body:JSON.stringify({message:"update "+f,sha,content:enc(JSON.stringify(fn(value),null,1))})});say("ذخیره شد. تا چند دقیقهٔ دیگر روی سایت دیده می‌شود.");await load()}
 async function load(){
   data={posts:(await read("posts.json")).value,comments:(await read("comments.json")).value};
@@ -54,10 +76,11 @@ async function load(){
 const btn=(t,fn,c)=>{const b=el("button",t,c);b.type="button";b.onclick=fn;return b};
 const date=t=>new Date(t).toLocaleString("fa-IR");
 function draw(){
-  $("s1").textContent=data.posts.length;$("s2").textContent=data.comments.length;$("s3").textContent=new Set(data.posts.map(p=>p.lang)).size;
-  $("posts").replaceChildren(...[...data.posts].sort((a,b)=>b.at-a.at).map(p=>{const d=el("div",null,"card");d.append(el("b",p.title),el("br"),el("small",[LANGS[p.lang],TOPICS[p.topic],p.draft?"پیش‌نویس":"منتشرشده",date(p.at)].join(" · ")),el("br"),
-    btn("ویرایش",()=>{editing=p.id;$("lang").value=p.lang;$("topic").value=p.topic;$("title").value=p.title;$("body").value=p.body;$("pub").checked=!p.draft;tab("write")}),
-    btn("حذف",async()=>{if(confirm("حذف شود؟")){if(editing===p.id)blank();await change("posts.json",v=>v.filter(x=>x.id!==p.id))}},"red"));return d}));
+  const g=groups();$("s1").textContent=g.length;$("s2").textContent=data.comments.length;$("s3").textContent=new Set(data.posts.map(p=>p.lang)).size;
+  $("posts").replaceChildren(...g.sort((a,b)=>b[1][0].at-a[1][0].at).map(([key,list])=>{const m=list.find(p=>p.lang==="fa")||list[0],d=el("div",null,"card");
+    d.append(el("b",m.title),el("br"),el("small",[TOPICS[m.topic],new Set(list.map(p=>p.lang)).size+" زبان",list.some(p=>p.draft)?"پیش‌نویس":"منتشرشده"].join(" · ")),el("br"),
+    btn("ویرایش",()=>{blank();editing=key;$("mode").textContent="ویرایش: "+m.title;list.forEach(p=>{$("t-"+p.lang).value=p.title;$("b-"+p.lang).value=p.body});$("topic").value=m.topic;$("topic").disabled=m.id<10000;$("pub").checked=!list.some(p=>p.draft);mark();tab("write");scrollTo(0,0)}),
+    btn("حذف",async()=>{if(confirm("این مقاله با همهٔ زبان‌هایش حذف شود؟")){if(editing===key)blank();await change("posts.json",v=>v.filter(x=>gkey(x)!==key))}},"red"));return d}));
   drawComments();
 }
 function drawComments(){
@@ -69,19 +92,29 @@ function drawComments(){
     return d}));
 }
 function tab(t){document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
-function blank(){editing=0;$("title").value="";$("body").value="";$("pub").checked=false}
+function blank(){editing="";$("mode").textContent="مقالهٔ تازه (۱۲ زبان)";$("topic").disabled=false;for(const k in LANGS){$("t-"+k).value="";$("b-"+k).value=""}$("ijson").value="";$("pub").checked=false;mark()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $("new").onclick=blank;$("search").oninput=drawComments;
 $("login").onsubmit=async e=>{e.preventDefault();say("");REPO=$("repo").value.trim();TOKEN=$("pw").value.trim();await load();$("pw").value=""};
-$("write").onsubmit=async e=>{e.preventDefault();const p={id:editing||Date.now(),lang:$("lang").value,topic:+$("topic").value,title:$("title").value.trim(),body:$("body").value.trim(),draft:!$("pub").checked};
-  await change("posts.json",v=>{const old=v.find(x=>x.id===p.id);return[...v.filter(x=>x.id!==p.id),{...p,at:old?old.at:Date.now()}]});blank()};
+$("ask").onclick=()=>{const f=persian();if(!f)return;
+  const q="Translate the Persian article below into these 11 languages: en, zh, ar, es, hi, fr, pt, ru, id, tr, ur. Translate faithfully and completely, keep the paragraph and heading line breaks, do not add or remove ideas, and use each language's standard wording for Quran verses and Islamic terms.\nReply with only one JSON array in a code block, with 12 items (the Persian original with lang \"fa\" included), each shaped like {\"lang\":\"en\",\"title\":\"...\",\"body\":\"...\"}. Write line breaks inside strings as \\n. If the reply is too long, send the languages in several arrays of 3.\n\nTITLE: "+f.t+"\n\nBODY:\n"+f.b;
+  const box=$("askbox");box.value=q;copy(q).then(()=>say("درخواست کپی شد."),()=>{box.hidden=false;box.select();say("متن کادر را دستی کپی کنید.")})};
+$("fill").onclick=()=>{
+  let list;try{const s=$("ijson").value;list=JSON.parse(s.slice(s.indexOf("["),s.lastIndexOf("]")+1));if(!list.length||!list.every(p=>Object.hasOwn(LANGS,p.lang)&&typeof p.title==="string"&&typeof p.body==="string"))throw 0}catch(x){say("متن کامل نیست یا درست کپی نشده است.");return}
+  list.forEach(p=>{$("t-"+p.lang).value=p.title;$("b-"+p.lang).value=p.body});mark();$("ijson").value="";say(list.length+" زبان در جای خود قرار گرفت. اگر پاسخ چند تکه است، تکهٔ بعدی را بچسبانید؛ در پایان ذخیره کنید.")};
+$("write").onsubmit=async e=>{e.preventDefault();
+  const filled=[],half=[];for(const k in LANGS){const title=$("t-"+k).value.trim(),body=$("b-"+k).value.trim();if(title&&body)filled.push({lang:k,title,body});else if(title||body)half.push(LANGS[k])}
+  if(half.length){say("عنوان یا متن ناقص است: "+half.join("، "));return}
+  if(!filled.length){say("دست‌کم یک زبان را پر کنید.");return}
+  if(filled.length<12&&!confirm(filled.length+" زبان از ۱۲ زبان پر شده است. ذخیره شود؟"))return;
+  const topic=+$("topic").value,draft=!$("pub").checked,now=Date.now(),key=editing;
+  await change("posts.json",v=>{const old=key?v.filter(x=>gkey(x)===key):[],out=v.filter(x=>!old.includes(x));
+    const at=old.length?old[0].at:now;
+    filled.forEach((f,i)=>{const o=old.find(x=>x.lang===f.lang);out.push({id:o?o.id:now+i,at,topic:o&&o.id<10000?o.topic:topic,lang:f.lang,title:f.title,body:f.body,draft})});
+    old.filter(o=>!filled.some(f=>f.lang===o.lang)).forEach(o=>out.push(o));return out});
+  blank()};
 $("addc").onsubmit=async e=>{e.preventDefault();const c={id:Date.now(),at:Date.now(),name:$("cn").value.trim(),country:$("cc").value.trim(),message:$("cm").value.trim(),reply:$("cr").value.trim()};await change("comments.json",v=>[...v,c]);$("addc").reset()};
 $("settings").onsubmit=async e=>{e.preventDefault();const key=$("key").value.trim();await change("config.json",()=>({key}))};
-TOPICS.forEach((t,i)=>{const o=el("option",t);o.value=i;$("itopic").append(o)});
-$("imp").onsubmit=async e=>{e.preventDefault();let list;
-  try{const s=$("ijson").value;list=JSON.parse(s.slice(s.indexOf("["),s.lastIndexOf("]")+1));if(!list.length||!list.every(p=>Object.hasOwn(LANGS,p.lang)&&typeof p.title==="string"&&typeof p.body==="string"&&p.title&&p.body))throw 0}catch(x){say("متن کامل نیست یا درست کپی نشده است.");return}
-  const now=Date.now(),topic=+$("itopic").value;
-  await change("posts.json",v=>[...v,...list.map((p,i)=>({id:now+i,at:now,lang:p.lang,topic,title:p.title,body:p.body}))]);$("ijson").value="";say(list.length+" زبان منتشر شد.")};
 $("out").onclick=()=>location.reload();
 $("csv").onclick=()=>{
   const cell=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
