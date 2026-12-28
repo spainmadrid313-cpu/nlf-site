@@ -67,7 +67,7 @@ header,.hero{transition:background-color .2s}
 .say .sh b{display:block;font-size:21px}.say .sh span{display:block;font-size:14px;opacity:.92;line-height:1.7}
 .say form{padding:14px;margin:0;display:flex;flex-direction:column;gap:10px}.say form[hidden]{display:none}
 .say input,.say textarea{width:100%;box-sizing:border-box;margin:0;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 35%,transparent);background:var(--bg);color:var(--ink)}
-.say .btn{width:100%;font-size:18px;font-weight:700;padding:13px;border-radius:14px;cursor:pointer}.say p{margin:0;text-align:center;font-weight:700}
+.say .btn{width:100%;font-size:18px;font-weight:700;padding:13px;border-radius:14px;cursor:pointer}.say .ask{padding:14px 16px 0;font-size:18px;line-height:1.8;color:var(--ink)}.say p{margin:0;text-align:center;font-weight:700}
 .fab{position:fixed;inset-inline-end:14px;bottom:88px;z-index:30;border:2px solid #ffd76a;border-radius:40px;padding:12px 20px;font:inherit;font-weight:700;color:#fff;background:var(--c);cursor:pointer;box-shadow:0 6px 20px #0006;animation:pulse 2s infinite}
 .fab[hidden]{display:none}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media(min-width:800px){.fab{bottom:24px}}@media(prefers-reduced-motion:reduce){.fab{animation:none}}
@@ -260,6 +260,19 @@ function article(m,key){
 }
 const draft={};
 const WRITE={ar:"اكتب تعليقك",en:"Write a comment",zh:"写评论",es:"Escriba un comentario",hi:"टिप्पणी लिखें",fr:"Écrire un commentaire",pt:"Escrever um comentário",ru:"Написать комментарий",id:"Tulis komentar",tr:"Yorum yazın",ur:"اپنی رائے لکھیں",fa:"نظر خود را بنویسید"};
+const ASK={
+ar:"ماذا سمعتَ عن هذا الموضوع في ثقافتك ومعتقدك؟",
+en:"What have you heard about this in your own culture and belief?",
+zh:"在您的文化和信仰中，您听过关于这个话题的什么说法？",
+es:"¿Qué ha oído sobre este tema en su propia cultura y creencia?",
+hi:"आपकी अपनी संस्कृति और आस्था में आपने इस विषय के बारे में क्या सुना है?",
+fr:"Qu’avez-vous entendu à ce sujet dans votre culture et vos croyances ?",
+pt:"O que ouviu sobre este tema na sua própria cultura e crença?",
+ru:"Что вы слышали об этом в своей культуре и вере?",
+id:"Apa yang pernah Anda dengar tentang hal ini dalam budaya dan keyakinan Anda?",
+tr:"Kendi kültürünüzde ve inancınızda bu konu hakkında neler duydunuz?",
+ur:"آپ نے اپنی ثقافت اور عقیدے میں اس موضوع کے بارے میں کیا سنا ہے؟",
+fa:"شما در فرهنگ و باور خودتان دربارهٔ این موضوع چه شنیده‌اید؟"};
 // کادر نظر: open=باز از اول، about=عنوان مطلبی که درباره‌اش نظر داده می‌شود
 function sayBox(open,about){
   const c=L[cur].c,wrap=el("section","say"),box=el("div","in"),head=el("button","sh"),f=el("form");wrap.id="say";head.type="button";
@@ -272,7 +285,8 @@ function sayBox(open,about){
     try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")"+(about?" - "+about:""),name:name.value,country:country.value,message:msg.value,page:location.href}).forEach(([k,v])=>d.append(k,v));
       const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});if(!(await r.json()).success)throw 0;f.reset();for(const k in draft)delete draft[k];st.textContent=c[6]}
     catch(x){st.textContent=c[7]}b.disabled=false};
-  box.append(head,f);wrap.append(box);return wrap;
+  if(open&&about){const q=el("p","ask","🤝 "+ASK[cur]);box.append(head,q,f)}else box.append(head,f);
+  wrap.append(box);return wrap;
 }
 function contact(m){
   const w=el("div","wrap page");w.append(sayBox(true));
