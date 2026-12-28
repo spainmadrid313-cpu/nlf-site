@@ -61,6 +61,16 @@ header,.hero{transition:background-color .2s}
 .week{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:620px;margin:18px auto 0;direction:ltr}
 .week button{border:2px solid #fff6;border-radius:20px;padding:1px 11px;font-size:13px;color:#fff;cursor:pointer}.week button.on{border-color:#fff;font-weight:700;box-shadow:0 0 0 2px #ffd76a}
 .today{display:inline-block;background:#ffffff22;border-radius:20px;padding:2px 14px;font-size:14px;margin-bottom:10px}
+.say{margin:22px 0;border-radius:22px;padding:3px;background:linear-gradient(135deg,#ffd76a,var(--c),#ffd76a);box-shadow:0 10px 30px color-mix(in srgb,var(--c) 35%,transparent)}
+.say .in{background:var(--card);border-radius:19px;overflow:hidden}
+.say .sh{display:block;width:100%;border:0;cursor:pointer;font:inherit;text-align:center;padding:16px 14px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.say .sh b{display:block;font-size:21px}.say .sh span{display:block;font-size:14px;opacity:.92;line-height:1.7}
+.say form{padding:14px;margin:0;display:flex;flex-direction:column;gap:10px}.say form[hidden]{display:none}
+.say input,.say textarea{width:100%;box-sizing:border-box;margin:0;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 35%,transparent);background:var(--bg);color:var(--ink)}
+.say .btn{width:100%;font-size:18px;font-weight:700;padding:13px;border-radius:14px;cursor:pointer}.say p{margin:0;text-align:center;font-weight:700}
+.fab{position:fixed;inset-inline-end:14px;bottom:88px;z-index:30;border:2px solid #ffd76a;border-radius:40px;padding:12px 20px;font:inherit;font-weight:700;color:#fff;background:var(--c);cursor:pointer;box-shadow:0 6px 20px #0006;animation:pulse 2s infinite}
+.fab[hidden]{display:none}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(min-width:800px){.fab{bottom:24px}}@media(prefers-reduced-motion:reduce){.fab{animation:none}}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></svg>Bridge of Faith</a><nav id="top"></nav><select id="lang" aria-label="Language"></select></div></header>
@@ -225,11 +235,11 @@ function home(m){
     Object.keys(CATS).forEach(k=>{const a=all.filter(p=>p.cat===k&&p!==first);if(a.length)body.append(heading(T[CATS[k][0]],"#c-"+k),grid(a.slice(0,3)))});
   };
   q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s)return normal();const r=all.filter(p=>(p.title+" "+p.body).toLowerCase().includes(s));body.replaceChildren(r.length?heading(T[9]):el("p","empty",T[19]),grid(r))};
-  normal();w.append(cats,body);m.append(hero,w);
+  normal();w.append(cats,sayBox(false),body);m.append(hero,w);
 }
 function category(m,k){
   const w=el("div","wrap"),a=list().filter(p=>p.cat===k);
-  w.append(chips(k),heading(T[CATS[k][0]]),a.length?grid(a):el("p","empty",posts===null?"…":T[19]));m.append(w);
+  w.append(chips(k),sayBox(false,T[CATS[k][0]]),heading(T[CATS[k][0]]),a.length?grid(a):el("p","empty",posts===null?"…":T[19]));m.append(w);
 }
 function article(m,key){
   const all=list(),i=all.findIndex(p=>p.key===key),p=all[i],w=el("div","wrap page");m.append(w);
@@ -245,32 +255,44 @@ function article(m,key){
   w.append(head,tools);
   if(p.main){const ay=el("div","ayah",AYAT[p.topic][0]);ay.lang="ar";ay.append(el("small","","Qur’an "+AYAT[p.topic][1]));w.append(ay)}
   if(toc.children.length>2)w.append(toc);
-  w.append(art);
+  w.append(art,sayBox(true,p.title));
   const pn=el("div","pn");[[all[i-1],15],[all[i+1],16]].forEach(([n,t])=>{if(!n){pn.append(el("span"));return}const a=link("#a-"+n.key);a.append(el("small","",T[t]),document.createTextNode(n.title));pn.append(a)});w.append(pn);
 }
 const draft={};
-function contact(m){
-  const c=L[cur].c,w=el("div","wrap page"),box=el("div","box"),f=el("form");
-  const field=(n,tag,ph,max,req)=>{const e=el(tag);e.id=n;e.placeholder=ph;e.maxLength=max;e.required=req;if(tag==="textarea")e.rows=5;e.value=draft[n]||"";e.oninput=()=>draft[n]=e.value;f.append(e);return e};
+const WRITE={ar:"اكتب تعليقك",en:"Write a comment",zh:"写评论",es:"Escriba un comentario",hi:"टिप्पणी लिखें",fr:"Écrire un commentaire",pt:"Escrever um comentário",ru:"Написать комментарий",id:"Tulis komentar",tr:"Yorum yazın",ur:"اپنی رائے لکھیں",fa:"نظر خود را بنویسید"};
+// کادر نظر: open=باز از اول، about=عنوان مطلبی که درباره‌اش نظر داده می‌شود
+function sayBox(open,about){
+  const c=L[cur].c,wrap=el("section","say"),box=el("div","in"),head=el("button","sh"),f=el("form");wrap.id="say";head.type="button";
+  head.append(el("b","","💬 "+WRITE[cur]),el("span","",about||c[1]));f.hidden=!open;head.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
+  const field=(n,tag,ph,max,req)=>{const e=el(tag);e.id=n;e.placeholder=ph;e.setAttribute("aria-label",ph);e.maxLength=max;e.required=req;if(tag==="textarea")e.rows=4;e.value=draft[n]||"";e.oninput=()=>draft[n]=e.value;f.append(e);return e};
   const hp=el("input");hp.tabIndex=-1;hp.autocomplete="off";hp.style.display="none";f.append(hp);
-  const name=field("name","input",c[2],60,true),country=field("country","input",c[3],60,false),msg=field("msg","textarea",c[4],2000,true);
-  const b=el("button","btn",c[5]),st=el("p");st.setAttribute("role","status");f.append(b,st);
+  const msg=field("msg","textarea",c[4],2000,true),name=field("name","input",c[2],60,true),country=field("country","input",c[3],60,false);
+  const b=el("button","btn","✉️ "+c[5]),st=el("p");st.setAttribute("role","status");f.append(b,st);
   f.onsubmit=async e=>{e.preventDefault();if(!name.value.trim()||!msg.value.trim()||hp.value)return;b.disabled=true;
-    try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")",name:name.value,country:country.value,message:msg.value}).forEach(([k,v])=>d.append(k,v));
+    try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")"+(about?" - "+about:""),name:name.value,country:country.value,message:msg.value,page:location.href}).forEach(([k,v])=>d.append(k,v));
       const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});if(!(await r.json()).success)throw 0;f.reset();for(const k in draft)delete draft[k];st.textContent=c[6]}
     catch(x){st.textContent=c[7]}b.disabled=false};
-  box.append(el("h2","",c[0]),el("p","",c[1]),f);
-  comments.forEach(r=>{const d=el("div","cm");d.append(el("b","",r.name+(r.country?" — "+r.country:"")),el("br"),document.createTextNode(r.message));if(r.reply)d.append(el("p","reply","↪ "+r.reply));box.append(d)});
-  w.append(box);m.append(w);
+  box.append(head,f);wrap.append(box);return wrap;
 }
+function contact(m){
+  const w=el("div","wrap page");w.append(sayBox(true));
+  if(comments.length){const box=el("div","box");box.append(el("h2","",L[cur].c[0]));
+    comments.forEach(r=>{const d=el("div","cm");d.append(el("b","",r.name+(r.country?" — "+r.country:"")),el("br"),document.createTextNode(r.message));if(r.reply)d.append(el("p","reply","↪ "+r.reply));box.append(d)});w.append(box)}
+  m.append(w);
+}
+const fab=el("button","fab");fab.type="button";document.body.append(fab);
+fab.onclick=()=>{const s=$("say");if(!s)return;const f=s.querySelector("form");f.hidden=false;s.scrollIntoView({behavior:"smooth",block:"start"});f.querySelector("textarea").focus({preventScroll:true})};
+// دکمهٔ شناور وقتی کادر نظر جلوی چشم است پنهان می‌شود
+const seen=new IntersectionObserver(es=>{fab.hidden=es[es.length-1].isIntersecting},{threshold:.6,rootMargin:"0px 0px -90px 0px"});
 function route(){
   const h=location.hash.slice(1)||"home",m=$("main");m.replaceChildren();
   let at="home";
   if(h.startsWith("c-")&&CATS[h.slice(2)]){category(m,h.slice(2));at="cats"}
   else if(h.startsWith("a-")){article(m,h.slice(2));at="cats"}
   else if(h==="contact"){contact(m);at="contact"}
-  else if(h==="topics"){const w=el("div","wrap");w.append(heading(T[20]),chips(""),grid(list()));m.append(w);at="cats"}
+  else if(h==="topics"){const w=el("div","wrap");w.append(heading(T[20]),chips(""),sayBox(false),grid(list()));m.append(w);at="cats"}
   else home(m);
+  fab.textContent="💬 "+WRITE[cur];seen.disconnect();if($("say"))seen.observe($("say"));fab.hidden=!$("say");
   [["top",false],["bottom",true]].forEach(([id,ic])=>{$(id).replaceChildren(...[["home",0,"🏠"],["topics",20,"🗂️"],["c-spirit",2,"📖"],["contact",11,"✉️"]].map(([x,t,i])=>{const a=link("#"+x,(x===at||(x==="topics"&&at==="cats"))?"on":"");if(ic)a.append(el("i","",i));a.append(document.createTextNode(T[t]));return a}))});
 }
 function setLang(c){
