@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
+<head><meta name="description" content="Bridge of Faith: articles on God, divine justice, prophets, resurrection, ethics and friendship in 12 languages."><link rel="canonical" href="https://nlf.ir/"><meta property="og:title" content="Bridge of Faith"><meta property="og:description" content="Bridge of Faith: articles on God, divine justice, prophets, resurrection, ethics and friendship in 12 languages."><meta property="og:url" content="https://nlf.ir/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f33">
 <title>Bridge of Faith</title>
 <meta name="claude:search" content="A twelve-language magazine-style website on Islamic beliefs, spirituality, ethics and friendship from a Shia view. Visitors browse categories, search, read articles and send comments.">
@@ -76,7 +76,7 @@ header,.hero{transition:background-color .2s}
 <header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></svg>Bridge of Faith</a><nav id="top"></nav><select id="lang" aria-label="Language"></select></div></header>
 <main id="main"></main>
 <footer id="foot"></footer>
-<nav id="bottom"></nav>
+<p style="text-align:center"><a href="all.html">All articles · 12 languages</a></p><nav id="bottom"></nav>
 <script>
 // topics: [title, intro, point, point, point] · c: comment form texts
 const L={
@@ -322,8 +322,9 @@ for(const k in L){const o=el("option","",L[k].n);o.value=k;$("lang").append(o)}
 $("lang").onchange=e=>setLang(e.target.value);
 addEventListener("hashchange",()=>{route();scrollTo({top:0,behavior:"instant"})});
 // انتخاب بازدیدکننده فقط تا پایان همان روز می‌ماند؛ فردا زبان روز نشان داده می‌شود
-let shownDay=dayNo(),start=todayLang();
+let shownDay=dayNo(),start=todayLang();const asked=new URLSearchParams(location.search).get("l");
 try{const p=JSON.parse(localStorage.getItem("pick"));if(p&&p[0]===shownDay)start=p[1]}catch(e){}
+if(asked&&L[asked])start=asked;
 setLang(start);
 addEventListener("visibilitychange",()=>{if(!document.hidden&&dayNo()!==shownDay){shownDay=dayNo();setLang(todayLang())}});
 getJSON("posts.json").then(v=>{posts=v;route()}).catch(()=>{posts=[];route()});
