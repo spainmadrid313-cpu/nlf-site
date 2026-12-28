@@ -1,44 +1,72 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f33">
 <title>Bridge of Faith</title>
-<meta name="claude:search" content="A twelve-language website introducing five core beliefs from a Shia Muslim view: God, divine justice, prophets, successors of the Prophet, and resurrection. Visitors switch language and send comments.">
+<meta name="claude:search" content="A twelve-language magazine-style website on Islamic beliefs, spirituality, ethics and friendship from a Shia view. Visitors browse categories, search, read articles and send comments.">
 <style>
-:root{--bg:#f7f3ea;--card:#fff;--ink:#14263a;--mute:#5b6b7c;--deep:#0d2b45;--teal:#0f6e6a;--gold:#c99a3b;--line:#e6dcc6}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#132238;--mute:#667488;--line:#e7e2d6;--navy:#0b1f33;--teal:#0f766e;--gold:#c8a04a;--shadow:0 6px 24px #0b1f3314}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1621;--card:#152232;--ink:#e9eef5;--mute:#9aabc0;--line:#25364b;--teal:#3fb8aa;--shadow:none}}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,"PingFang SC","Microsoft YaHei",sans-serif}
-header{position:relative;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
-.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;max-width:960px;margin:auto}
-.brand{font-weight:700}select{font:inherit;padding:6px 10px;border-radius:20px;border:1px solid var(--gold);background:#fff;color:var(--deep)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;max-width:960px;margin:auto}
-nav a{white-space:nowrap;color:#fff;text-decoration:none;font-size:14px;padding:3px 12px;border-radius:20px;background:#ffffff1a}
-.hero{text-align:center;color:#fff;padding:56px 20px;background:radial-gradient(circle at 50% 0,var(--teal),var(--deep) 75%)}
-.hero svg{width:120px;height:120px;fill:none;stroke:var(--gold);stroke-width:1.5}
-h1{font-size:clamp(28px,7vw,46px);line-height:1.4}.hero p{opacity:.9;max-width:560px;margin:auto}
-main{max-width:760px;margin:auto;padding:24px 16px}
-section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:24px 20px;margin-bottom:22px;box-shadow:0 8px 24px #0d2b4512;scroll-margin-top:110px}
-.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700}
-h2{color:var(--deep);font-size:24px;margin:8px 0}
-.ayah{direction:rtl;text-align:center;font-family:"Amiri","Scheherazade New","Geeza Pro",serif;font-size:24px;color:var(--teal);background:var(--bg);border-radius:12px;padding:12px;margin:12px 0}
-.ayah small{display:block;font-size:13px;color:var(--mute);direction:ltr}
-ul{padding-inline-start:22px;margin-top:10px}li::marker{color:var(--gold)}
-input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff;color:var(--ink)}
-button{font:inherit;font-weight:700;border:0;border-radius:24px;padding:10px 28px;background:var(--teal);color:#fff;cursor:pointer}
-#status{margin-top:10px;font-weight:600}#list div{border-top:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{text-align:center;color:var(--mute);padding:20px;font-size:14px}
-.post{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.post p,.reply{white-space:pre-wrap;overflow-wrap:anywhere}.reply{color:var(--teal)}
-#langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px 10px;max-width:960px;margin:auto;direction:ltr}#langs button{padding:2px 12px;font-size:14px;font-weight:400;background:#fff;color:var(--deep);border:1px solid var(--gold)}#langs button.on{background:var(--gold);font-weight:700}
-section{scroll-margin-top:12px!important}
-</style>
-</head>
+body{background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:72px}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;margin-inline-end:auto;white-space:nowrap}.brand svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:4}
+#top{display:none;gap:18px;font-size:15px}#top a.on{color:var(--gold)}
+#lang{background:#ffffff14;color:#fff;border:1px solid var(--gold);border-radius:20px;padding:5px 10px;max-width:150px}#lang option{color:#000}
+@media(min-width:860px){#top{display:flex}#bottom{display:none!important}body{padding-bottom:0}}
+.hero{color:#fff;text-align:center;padding:44px 16px 56px;background:radial-gradient(circle at 80% 0,#14907f66,transparent 55%),radial-gradient(circle at 10% 100%,#c8a04a40,transparent 50%),var(--navy)}
+.hero h1{font-size:clamp(26px,6vw,44px);line-height:1.35}.hero p{opacity:.85;max-width:560px;margin:8px auto 22px}
+.search{display:block;width:100%;max-width:520px;margin:auto;border:0;border-radius:30px;padding:13px 22px;background:#fff;color:#132238}
+h2.h{font-size:21px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}h2.h:before{content:"";width:5px;height:22px;border-radius:4px;background:var(--gold)}
+h2.h a{margin-inline-start:auto;font-size:14px;color:var(--teal);font-weight:600}
+.cats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-28px}@media(min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.cat i{font-style:normal;font-size:30px}.cat b{line-height:1.4}.cat small{color:var(--mute)}
+.grid{display:grid;gap:14px}@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.cover{display:grid;place-items:center;font-size:34px;color:#fff;flex:0 0 92px;background-image:radial-gradient(#ffffff2e 1.5px,transparent 2px);background-size:14px 14px}
+.card div.tx{padding:12px 14px;min-width:0}.card h3{font-size:16px;line-height:1.5}.card p{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card small{color:var(--teal);font-size:12px}
+@media(min-width:620px){.card{flex-direction:column}.cover{flex-basis:110px;font-size:42px}}
+.beliefs{background-color:#0f766e}.spirit{background-color:#6d4aa8}.life{background-color:#b4602c}.friends{background-color:#22639c}.news{background-color:#596579}
+.feature{display:block;color:#fff;border-radius:22px;padding:24px;background-image:linear-gradient(135deg,#0b1f33,#0f766e)}.feature h3{font-size:22px}.feature p{opacity:.9}.feature span{display:inline-block;margin-top:10px;background:var(--gold);color:#0b1f33;border-radius:20px;padding:4px 18px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}.chips a{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;font-size:14px}.chips a.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.page{max-width:720px;margin:auto}
+.head{color:#fff;border-radius:22px;padding:24px 20px;margin-top:16px}.head h1{font-size:clamp(22px,5vw,32px);line-height:1.45}.head small{opacity:.85}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin:12px 0}.tools button,.tools a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 14px;cursor:pointer}.tools a{margin-inline-end:auto}
+.ayah{direction:rtl;text-align:center;font-family:"Amiri","Geeza Pro",serif;font-size:23px;color:var(--teal);border-block:1px solid var(--gold);padding:12px;margin:10px 0 16px}.ayah small{display:block;font-size:12px;color:var(--mute);direction:ltr}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:14px}.toc summary{cursor:pointer;font-weight:700}.toc button{display:block;border:0;background:none;color:var(--teal);padding:3px 0;cursor:pointer}
+#art{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px 20px;font-size:var(--fs,17px)}
+#art h3{margin:20px 0 4px;color:var(--teal);font-size:1.1em;scroll-margin-top:70px}#art p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pn a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}.pn small{display:block;color:var(--mute)}.pn a:last-child{text-align:end}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.box input,.box textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:10px}
+.btn{border:0;border-radius:24px;padding:10px 30px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.cm{border-top:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.reply{color:var(--teal)}
+#bottom{position:fixed;z-index:9;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line)}
+#bottom a{text-align:center;font-size:12px;padding:6px 2px;color:var(--mute)}#bottom a i{display:block;font-style:normal;font-size:20px}#bottom a.on{color:var(--teal);font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 16px 16px}
+.empty{color:var(--mute);padding:30px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header,.hero{transition:background-color .2s}
+:root{--c:#0f766e;--navy:color-mix(in srgb,var(--c) 42%,#06111e);--teal:var(--c)}
+@media(prefers-color-scheme:dark){:root{--teal:color-mix(in srgb,var(--c) 55%,#fff)}}
+.hero{background:radial-gradient(circle at 80% 0,color-mix(in srgb,var(--c) 85%,transparent),transparent 60%),var(--navy)}
+.feature{background-image:linear-gradient(135deg,var(--navy),var(--c))}
+.btn,.chips a.on{background:var(--c);border-color:var(--c);color:#fff}
+.beliefs{background-color:var(--c)}.spirit{background-color:color-mix(in srgb,var(--c) 80%,#000)}.life{background-color:color-mix(in srgb,var(--c) 85%,#fff)}.friends{background-color:color-mix(in srgb,var(--c) 65%,#000)}.news{background-color:color-mix(in srgb,var(--c) 55%,#667)}
+.week{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:620px;margin:18px auto 0;direction:ltr}
+.week button{border:2px solid #fff6;border-radius:20px;padding:1px 11px;font-size:13px;color:#fff;cursor:pointer}.week button.on{border-color:#fff;font-weight:700;box-shadow:0 0 0 2px #ffd76a}
+.today{display:inline-block;background:#ffffff22;border-radius:20px;padding:2px 14px;font-size:14px;margin-bottom:10px}
+</style></head>
 <body>
-<header><div class="bar"><span class="brand">🌍 Bridge of Faith</span></div><div id="langs"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="fa" lang="fa">فارسی</button><button type="button" data-l="es" lang="es">Español</button><button type="button" data-l="hi" lang="hi">हिन्दी</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="pt" lang="pt">Português</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="id" lang="id">Indonesia</button><button type="button" data-l="tr" lang="tr">Türkçe</button><button type="button" data-l="ur" lang="ur">اردو</button></div><nav id="nav"></nav></header>
-<div class="hero"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="18"/><ellipse cx="50" cy="50" rx="8" ry="18"/><path d="M32 50h36"/></svg><h1 id="title"></h1><p id="sub"></p></div>
-<main><div id="topics"></div>
-<section id="comments"><h2 id="ct"></h2><p id="ci"></p>
-<form id="form"><input id="hp" name="website" tabindex="-1" autocomplete="off" style="display:none"><input id="name" maxlength="60" required><input id="country" maxlength="60"><textarea id="msg" rows="5" maxlength="2000" required></textarea><button id="send"></button><p id="status" role="status"></p></form><div id="list"></div></section></main>
+<header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></svg>Bridge of Faith</a><nav id="top"></nav><select id="lang" aria-label="Language"></select></div></header>
+<main id="main"></main>
 <footer id="foot"></footer>
+<nav id="bottom"></nav>
 <script>
 // topics: [title, intro, point, point, point] · c: comment form texts
 const L={
@@ -139,67 +167,130 @@ topics:[
 ["قیامت","موت اختتام نہیں؛ قیامت کے دن خدا سب کو دوبارہ زندہ کرے گا۔","ہر شخص اپنے اعمال کا نتیجہ دیکھے گا۔","دنیا میں ادھورا رہنے والا انصاف وہاں پورا ہوگا۔","یہ عقیدہ زندگی کو امید، مقصد اور ذمہ داری دیتا ہے۔"]],
 c:["آراء","آپ کی رائے اور سوالات ہمارے لیے بہت اہم ہیں۔","آپ کا نام","آپ کا ملک (اختیاری)","اپنی رائے یا سوال لکھیں","بھیجیں","شکریہ! آپ کی رائے موصول ہوگئی۔","معذرت، رائے نہیں بھیجی جا سکی۔"],foot:"ہر مذہب اور قوم کے لوگوں کے احترام کے ساتھ۔"}
 };
-</script>
-<script>
-// برای دریافت نظرات روی هاست خودتان: کلید رایگان web3forms.com را بین دو گیومه بگذارید
+
 const AYAT=[["قُلْ هُوَ اللَّهُ أَحَدٌ","112:1"],["إِنَّ اللَّهَ لَا يَظْلِمُ مِثْقَالَ ذَرَّةٍ","4:40"],["لَقَدْ أَرْسَلْنَا رُسُلَنَا بِالْبَيِّنَاتِ","57:25"],["إِنَّمَا وَلِيُّكُمُ اللَّهُ وَرَسُولُهُ وَالَّذِينَ آمَنُوا","5:55"],["وَأَنَّ اللَّهَ يَبْعَثُ مَن فِي الْقُبُورِ","22:7"]];
+// home, beliefs, spirituality, ethics&life, friendship, news, search, featured, read, latest, all, contact, articles, minutes, contents, previous, next, copy link, copied, no results, explore
+const U={
+en:"Home|Beliefs|Spirituality|Ethics & Life|Friendship|News & more|Search articles…|Start here|Read|Articles|See all|Contact us|articles|min read|Contents|Previous|Next|Copy link|Copied|Nothing found|Explore topics",
+zh:"首页|信仰根基|灵性|道德与生活|友谊对话|动态及其他|搜索文章…|从这里开始|阅读|文章|查看全部|联系我们|篇文章|分钟阅读|目录|上一篇|下一篇|复制链接|已复制|未找到内容|探索主题",
+ar:"الرئيسية|العقائد|الروحانيات|الأخلاق والحياة|الصداقة والحوار|أخبار ومتنوعات|ابحث في المقالات…|ابدأ من هنا|اقرأ|المقالات|عرض الكل|راسلنا|مقالات|دقائق قراءة|المحتويات|السابق|التالي|نسخ الرابط|تم النسخ|لا توجد نتائج|استكشف الموضوعات",
+fa:"خانه|اعتقادات|معنویت|اخلاق و زندگی|دوستی و گفت‌وگو|اخبار و سایر|جستجوی مقالات…|از اینجا شروع کنید|خواندن|مقالات|همه|ارتباط با ما|مقاله|دقیقه مطالعه|فهرست مطلب|قبلی|بعدی|کپی لینک|کپی شد|چیزی پیدا نشد|موضوعات",
+es:"Inicio|Creencias|Espiritualidad|Ética y vida|Amistad|Noticias y más|Buscar artículos…|Empiece aquí|Leer|Artículos|Ver todo|Contacto|artículos|min de lectura|Contenido|Anterior|Siguiente|Copiar enlace|Copiado|Sin resultados|Explorar temas",
+hi:"मुखपृष्ठ|आस्थाएँ|अध्यात्म|नैतिकता और जीवन|मित्रता|समाचार व अन्य|लेख खोजें…|यहाँ से शुरू करें|पढ़ें|लेख|सभी देखें|संपर्क करें|लेख|मिनट पढ़ाई|विषय-सूची|पिछला|अगला|लिंक कॉपी करें|कॉपी हो गया|कुछ नहीं मिला|विषय देखें",
+fr:"Accueil|Croyances|Spiritualité|Éthique et vie|Amitié|Actualités et plus|Rechercher…|Commencez ici|Lire|Articles|Tout voir|Contact|articles|min de lecture|Sommaire|Précédent|Suivant|Copier le lien|Copié|Aucun résultat|Explorer les thèmes",
+pt:"Início|Crenças|Espiritualidade|Ética e vida|Amizade|Notícias e mais|Pesquisar artigos…|Comece aqui|Ler|Artigos|Ver tudo|Contacto|artigos|min de leitura|Índice|Anterior|Seguinte|Copiar ligação|Copiado|Nada encontrado|Explorar temas",
+ru:"Главная|Вероучение|Духовность|Нравственность и жизнь|Дружба|Новости и другое|Поиск статей…|Начните здесь|Читать|Статьи|Все|Связаться|статей|мин чтения|Содержание|Назад|Далее|Копировать ссылку|Скопировано|Ничего не найдено|Темы",
+id:"Beranda|Akidah|Spiritualitas|Akhlak & Kehidupan|Persahabatan|Berita & lainnya|Cari artikel…|Mulai di sini|Baca|Artikel|Lihat semua|Hubungi kami|artikel|menit baca|Daftar isi|Sebelumnya|Berikutnya|Salin tautan|Tersalin|Tidak ditemukan|Jelajahi topik",
+tr:"Ana sayfa|İnanç|Maneviyat|Ahlak ve Hayat|Dostluk|Haberler ve diğer|Yazı ara…|Buradan başlayın|Oku|Yazılar|Tümü|İletişim|yazı|dk okuma|İçindekiler|Önceki|Sonraki|Bağlantıyı kopyala|Kopyalandı|Sonuç yok|Konuları keşfet",
+ur:"صفحۂ اول|عقائد|روحانیت|اخلاق اور زندگی|دوستی و مکالمہ|خبریں و دیگر|مضامین تلاش کریں…|یہاں سے شروع کریں|پڑھیں|مضامین|سب دیکھیں|رابطہ|مضامین|منٹ مطالعہ|فہرست|پچھلا|اگلا|لنک کاپی کریں|کاپی ہو گیا|کچھ نہیں ملا|موضوعات"};
+const CATS={beliefs:[1,"🕌"],spirit:[2,"📖"],life:[3,"🌱"],friends:[4,"🤝"],news:[5,"📰"]};
+const SEED={25:["friends","🤝"],26:["spirit","📖"],27:["life","✨"],28:["spirit","🤲"],29:["life","🏡"],30:["life","💡"],31:["life","🌳"]};
+const ICON=["☝️","⚖️","🕊️","🌟","🌅"];
 const $=id=>document.getElementById(id);
-let cur="en",seq=0;
-const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-function render(code){
-  cur=L[code]?code:"en";const d=L[cur];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(h,c,x)=>{const a=el("a",c,x);a.href=h;return a};
+let cur="en",T=[],posts=null,comments=[];
+// روز اول چرخه: دوشنبه ۲۸ دسامبر ۲۰۲۶ = عربی. روز بر اساس وقت تهران عوض می‌شود.
+const ORDER=["ar","en","zh","es","hi","fr","pt","ru","id","tr","ur","fa"];
+const COLOR={ar:"#187a45",en:"#1560bd",zh:"#c0282d",es:"#c85a00",hi:"#8f6b00",fr:"#3f3d99",pt:"#007c85",ru:"#7b3a9e",id:"#b81d62",tr:"#85502a",ur:"#24486f",fa:"#4f6772"};
+const dayNo=()=>Math.floor((Date.now()+12600000)/86400000);
+const todayLang=()=>ORDER[(((dayNo()-Date.UTC(2026,11,28)/86400000)%12)+12)%12];
+const TODAY={ar:"لغة اليوم",en:"Today’s language",zh:"今日语言",es:"Idioma de hoy",hi:"आज की भाषा",fr:"Langue du jour",pt:"Língua de hoje",ru:"Язык дня",id:"Bahasa hari ini",tr:"Günün dili",ur:"آج کی زبان",fa:"زبان امروز"};
+function info(p){
+  const n=p.id<10000?Math.floor(p.id/100):0;
+  if(p.topic<5){const main=p.id<10000;return{cat:"beliefs",icon:ICON[p.topic],key:main?"t"+p.topic:"g"+p.at+"-"+p.topic,order:main?p.topic:-p.at,topic:p.topic,main}}
+  if(SEED[n])return{cat:SEED[n][0],icon:SEED[n][1],key:"x"+n,order:n};
+  const cat={6:"spirit",7:"life",8:"friends"}[p.topic]||"news";return{cat,icon:CATS[cat][1],key:"g"+p.at+"-"+p.topic,order:-p.at}
+}
+const list=()=>(posts||[]).filter(p=>p.lang===cur&&!p.draft).map(p=>({...p,...info(p)})).sort((a,b)=>a.order-b.order);
+const excerpt=b=>(b.split("\n").filter(s=>s.length>45)[0]||b).slice(0,130);
+const mins=b=>Math.max(1,Math.round(b.length/(cur==="zh"?350:900)));
+function card(p){const a=link("#a-"+p.key,"card"),tx=el("div","tx");tx.append(el("small","",T[CATS[p.cat][0]]+" · "+mins(p.body)+" "+T[13]),el("h3","",p.title),el("p","",excerpt(p.body)));a.append(el("div","cover "+p.cat,p.icon),tx);return a}
+const grid=a=>{const g=el("div","grid");g.append(...a.map(card));return g};
+function heading(t,h){const e=el("h2","h",t);if(h)e.append(link(h,"",T[10]));return e}
+function chips(on){const c=el("div","chips");Object.keys(CATS).forEach(k=>{if(k!=="news"||list().some(p=>p.cat==="news"))c.append(link("#c-"+k,k===on?"on":"",CATS[k][1]+" "+T[CATS[k][0]]))});return c}
+function home(m){
+  const d=L[cur],all=list();
+  const hero=el("div","hero"),q=el("input","search");q.type="search";q.placeholder=T[6];q.setAttribute("aria-label",T[6]);
+  const t=todayLang(),week=el("div","week");
+  ORDER.forEach(c=>{const b=el("button",c===cur?"on":"",L[c].n);b.type="button";b.lang=c;b.style.backgroundColor=COLOR[c];b.onclick=()=>setLang(c);week.append(b)});
+  hero.append(el("span","today","📅 "+TODAY[cur]+": "+L[t].n),el("h1","",d.title),el("p","",d.sub),q,week);
+  const w=el("div","wrap"),cats=el("div","cats"),body=el("div");
+  Object.keys(CATS).slice(0,4).forEach(k=>{const a=link("#c-"+k,"cat");a.append(el("i","",CATS[k][1]),el("b","",T[CATS[k][0]]),el("small","",all.filter(p=>p.cat===k).length+" "+T[12]));cats.append(a)});
+  const normal=()=>{
+    body.replaceChildren();
+    if(posts===null){body.append(el("p","empty","…"));return}
+    const first=all.find(p=>p.key==="t0")||all[0];
+    if(first){const f=link("#a-"+first.key,"feature");f.append(el("h3","",first.icon+" "+first.title),el("p","",excerpt(first.body)),el("span","",T[8]));body.append(heading(T[7]),f)}
+    Object.keys(CATS).forEach(k=>{const a=all.filter(p=>p.cat===k&&p!==first);if(a.length)body.append(heading(T[CATS[k][0]],"#c-"+k),grid(a.slice(0,3)))});
+  };
+  q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s)return normal();const r=all.filter(p=>(p.title+" "+p.body).toLowerCase().includes(s));body.replaceChildren(r.length?heading(T[9]):el("p","empty",T[19]),grid(r))};
+  normal();w.append(cats,body);m.append(hero,w);
+}
+function category(m,k){
+  const w=el("div","wrap"),a=list().filter(p=>p.cat===k);
+  w.append(chips(k),heading(T[CATS[k][0]]),a.length?grid(a):el("p","empty",posts===null?"…":T[19]));m.append(w);
+}
+function article(m,key){
+  const all=list(),i=all.findIndex(p=>p.key===key),p=all[i],w=el("div","wrap page");m.append(w);
+  if(!p){w.append(el("p","empty",posts===null?"…":T[19]));return}
+  const head=el("div","head "+p.cat);head.append(el("small","",T[CATS[p.cat][0]]+" · "+mins(p.body)+" "+T[13]),el("h1","",p.icon+" "+p.title));
+  const art=el("article");art.id="art";
+  const toc=el("details","toc");toc.append(el("summary","",T[14]));
+  p.body.split(/\n\s*\n/).forEach(b=>{const l=b.split("\n");if(l.length>1&&l[0].length<80){const h=el("h3","",l.shift());art.append(h);const j=el("button","",h.textContent);j.type="button";j.onclick=()=>h.scrollIntoView();toc.append(j)}art.append(el("p","",l.join("\n")))});
+  const tools=el("div","tools"),size=d=>{let s=parseInt(document.documentElement.style.getPropertyValue("--fs"))||17;s=Math.min(24,Math.max(14,s+d));document.documentElement.style.setProperty("--fs",s+"px")};
+  const minus=el("button","","A−"),plus=el("button","","A+"),cp=el("button","",T[17]);minus.onclick=()=>size(-1);plus.onclick=()=>size(1);
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);cp.textContent=T[18]}catch(e){}};
+  tools.append(link("#c-"+p.cat,"",T[CATS[p.cat][0]]),minus,plus,cp);
+  w.append(head,tools);
+  if(p.main){const ay=el("div","ayah",AYAT[p.topic][0]);ay.lang="ar";ay.append(el("small","","Qur’an "+AYAT[p.topic][1]));w.append(ay)}
+  if(toc.children.length>2)w.append(toc);
+  w.append(art);
+  const pn=el("div","pn");[[all[i-1],15],[all[i+1],16]].forEach(([n,t])=>{if(!n){pn.append(el("span"));return}const a=link("#a-"+n.key);a.append(el("small","",T[t]),document.createTextNode(n.title));pn.append(a)});w.append(pn);
+}
+const draft={};
+function contact(m){
+  const c=L[cur].c,w=el("div","wrap page"),box=el("div","box"),f=el("form");
+  const field=(n,tag,ph,max,req)=>{const e=el(tag);e.id=n;e.placeholder=ph;e.maxLength=max;e.required=req;if(tag==="textarea")e.rows=5;e.value=draft[n]||"";e.oninput=()=>draft[n]=e.value;f.append(e);return e};
+  const hp=el("input");hp.tabIndex=-1;hp.autocomplete="off";hp.style.display="none";f.append(hp);
+  const name=field("name","input",c[2],60,true),country=field("country","input",c[3],60,false),msg=field("msg","textarea",c[4],2000,true);
+  const b=el("button","btn",c[5]),st=el("p");st.setAttribute("role","status");f.append(b,st);
+  f.onsubmit=async e=>{e.preventDefault();if(!name.value.trim()||!msg.value.trim()||hp.value)return;b.disabled=true;
+    try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")",name:name.value,country:country.value,message:msg.value}).forEach(([k,v])=>d.append(k,v));
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});if(!(await r.json()).success)throw 0;f.reset();for(const k in draft)delete draft[k];st.textContent=c[6]}
+    catch(x){st.textContent=c[7]}b.disabled=false};
+  box.append(el("h2","",c[0]),el("p","",c[1]),f);
+  comments.forEach(r=>{const d=el("div","cm");d.append(el("b","",r.name+(r.country?" — "+r.country:"")),el("br"),document.createTextNode(r.message));if(r.reply)d.append(el("p","reply","↪ "+r.reply));box.append(d)});
+  w.append(box);m.append(w);
+}
+function route(){
+  const h=location.hash.slice(1)||"home",m=$("main");m.replaceChildren();
+  let at="home";
+  if(h.startsWith("c-")&&CATS[h.slice(2)]){category(m,h.slice(2));at="cats"}
+  else if(h.startsWith("a-")){article(m,h.slice(2));at="cats"}
+  else if(h==="contact"){contact(m);at="contact"}
+  else if(h==="topics"){const w=el("div","wrap");w.append(heading(T[20]),chips(""),grid(list()));m.append(w);at="cats"}
+  else home(m);
+  [["top",false],["bottom",true]].forEach(([id,ic])=>{$(id).replaceChildren(...[["home",0,"🏠"],["topics",20,"🗂️"],["c-spirit",2,"📖"],["contact",11,"✉️"]].map(([x,t,i])=>{const a=link("#"+x,(x===at||(x==="topics"&&at==="cats"))?"on":"");if(ic)a.append(el("i","",i));a.append(document.createTextNode(T[t]));return a}))});
+}
+function setLang(c){
+  cur=L[c]?c:"en";T=U[cur].split("|");
   document.documentElement.lang=cur;document.documentElement.dir=["ar","fa","ur"].includes(cur)?"rtl":"ltr";
-  $("title").textContent=d.title;$("sub").textContent=d.sub;
-  $("nav").replaceChildren();$("topics").replaceChildren();
-  d.topics.forEach((t,i)=>{
-    const a=el("a",t[0]);a.href="#t"+i;$("nav").append(a);
-    const s=el("section");s.id="t"+i;
-    const ay=el("p",AYAT[i][0],"ayah");ay.lang="ar";ay.append(el("small","Qur’an "+AYAT[i][1]));
-    const u=el("ul");t.slice(2).forEach(k=>u.append(el("li",k)));
-    s.append(el("span",String(i+1),"num"),el("h2",t[0]),ay,el("p",t[1]),u);$("topics").append(s);
-  });
-  const c=d.c;const a=el("a","💬 "+c[0]);a.href="#comments";$("nav").append(a);
-  $("ct").textContent=c[0];$("ci").textContent=c[1];
-  $("name").placeholder=c[2];$("country").placeholder=c[3];$("msg").placeholder=c[4];
-  $("send").textContent=c[5];$("foot").textContent=d.foot;$("status").textContent="";
-  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===cur));
-  loadPosts();
-  try{localStorage.setItem("lang",cur)}catch(e){}
+  document.documentElement.style.setProperty("--c",COLOR[cur]);document.querySelector("meta[name=theme-color]").content=COLOR[cur];
+  $("foot").textContent=L[cur].foot;$("lang").value=cur;
+  try{localStorage.setItem("pick",JSON.stringify([dayNo(),cur]))}catch(e){}
+  route();
 }
-let start="en";try{start=localStorage.getItem("lang")||"en"}catch(e){}
-render(start);
-document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>render(b.dataset.l));
 const getJSON=async f=>(await fetch(f+"?t="+Date.now())).json();
-async function loadPosts(){
-  const n=++seq;
-  try{
-    const rows=(await getJSON("posts.json")).filter(p=>p.lang===cur&&!p.draft).sort((a,b)=>b.at-a.at);if(n!==seq)return;
-    document.querySelectorAll(".post").forEach(e=>e.remove());$("news")?.remove();
-    rows.forEach(p=>{
-      const d=el("article","","post");d.append(el("h3",p.title),el("p",p.body));
-      let box=$("t"+p.topic)||$("news");
-      if(!box){box=el("section");box.id="news";$("topics").append(box)}
-      box.append(d);
-    });
-  }catch(e){}
-}
-async function loadComments(){
-  try{
-    const rows=(await getJSON("comments.json")).sort((a,b)=>b.at-a.at);
-    $("list").replaceChildren(...rows.map(r=>{const d=el("div");d.append(el("b",r.name+(r.country?" — "+r.country:"")),el("br"),document.createTextNode(r.message));if(r.reply)d.append(el("p","↪ "+r.reply,"reply"));return d}));
-  }catch(e){}
-}
-$("form").onsubmit=async e=>{
-  e.preventDefault();const c=L[cur].c,name=$("name").value.trim(),message=$("msg").value.trim();
-  if(!name||!message||$("hp").value)return;$("send").disabled=true;
-  try{
-    const {key}=await getJSON("config.json");if(!key)throw 0;
-    const f=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")",name,country:$("country").value.trim(),message}).forEach(([k,v])=>f.append(k,v));
-    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:f});if(!(await r.json()).success)throw 0;
-    $("form").reset();$("status").textContent=c[6];
-  }catch(x){$("status").textContent=c[7]}
-  $("send").disabled=false;
-};
-loadComments();
+for(const k in L){const o=el("option","",L[k].n);o.value=k;$("lang").append(o)}
+$("lang").onchange=e=>setLang(e.target.value);
+addEventListener("hashchange",()=>{route();scrollTo({top:0,behavior:"instant"})});
+// انتخاب بازدیدکننده فقط تا پایان همان روز می‌ماند؛ فردا زبان روز نشان داده می‌شود
+let shownDay=dayNo(),start=todayLang();
+try{const p=JSON.parse(localStorage.getItem("pick"));if(p&&p[0]===shownDay)start=p[1]}catch(e){}
+setLang(start);
+addEventListener("visibilitychange",()=>{if(!document.hidden&&dayNo()!==shownDay){shownDay=dayNo();setLang(todayLang())}});
+getJSON("posts.json").then(v=>{posts=v;route()}).catch(()=>{posts=[];route()});
+getJSON("comments.json").then(v=>{comments=v.sort((a,b)=>b.at-a.at);if(location.hash==="#contact")route()}).catch(()=>{});
 </script>
 </body></html>
