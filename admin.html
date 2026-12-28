@@ -15,7 +15,7 @@ details{border:1px solid #e6dcc6;border-radius:10px;padding:6px 10px;margin-bott
 <body>
 <header>🛠 پنل مدیریت سایت</header>
 <main>
-<form id="login" class="card"><input id="repo" placeholder="username/nlf-site" dir="ltr" required><input type="password" id="pw" placeholder="توکن گیت‌هاب" dir="ltr" required autocomplete="off"><button>ورود</button><br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن محدود (فقط مخزن nlf-site با دسترسی Contents: Read and write)</a></form>
+<form id="login" class="card"><input id="repo" placeholder="لازم نیست؛ خالی بگذارید" dir="ltr"><input type="password" id="pw" placeholder="توکن گیت‌هاب" dir="ltr" required autocomplete="off"><button>ورود</button><br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن محدود (فقط مخزن nlf-site با دسترسی Contents: Read and write)</a></form>
 <div id="app" hidden>
 <div class="stats"><div class="card"><b id="s1">0</b>مقاله</div><div class="card"><b id="s2">0</b>نظر</div><div class="card"><b id="s3">0</b>زبان دارای مطلب</div></div>
 <button class="tab on" data-t="write">مقالهٔ ۱۲ زبانه</button><button class="tab" data-t="posts">مطالب</button><button class="tab" data-t="comments">نظرات</button><button class="tab" data-t="settings">تنظیمات</button><button class="gray" id="csv">خروجی نظرات</button><button class="gray" id="out">خروج</button>
@@ -95,7 +95,9 @@ function tab(t){document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==t)
 function blank(){editing="";$("mode").textContent="مقالهٔ تازه (۱۲ زبان)";$("topic").disabled=false;for(const k in LANGS){$("t-"+k).value="";$("b-"+k).value=""}$("ijson").value="";$("pub").checked=false;mark()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $("new").onclick=blank;$("search").oninput=drawComments;
-$("login").onsubmit=async e=>{e.preventDefault();say("");REPO=$("repo").value.trim();TOKEN=$("pw").value.trim();await load();$("pw").value=""};
+$("login").onsubmit=async e=>{e.preventDefault();say("");REPO=$("repo").value.trim();TOKEN=$("pw").value.trim();
+  if(!REPO.includes("/")){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+TOKEN}});if(!r.ok){say("توکن درست نیست یا منقضی شده است.");return}REPO=(await r.json()).login+"/nlf-site";$("repo").value=REPO}catch(x){say("ارتباط با گیت‌هاب برقرار نشد.");return}}
+  await load();$("pw").value=""};
 $("ask").onclick=()=>{const f=persian();if(!f)return;
   const q="Translate the Persian article below into these 11 languages: en, zh, ar, es, hi, fr, pt, ru, id, tr, ur. Translate faithfully and completely, keep the paragraph and heading line breaks, do not add or remove ideas, and use each language's standard wording for Quran verses and Islamic terms.\nReply with only one JSON array in a code block, with 12 items (the Persian original with lang \"fa\" included), each shaped like {\"lang\":\"en\",\"title\":\"...\",\"body\":\"...\"}. Write line breaks inside strings as \\n. If the reply is too long, send the languages in several arrays of 3.\n\nTITLE: "+f.t+"\n\nBODY:\n"+f.b;
   const box=$("askbox");box.value=q;copy(q).then(()=>say("درخواست کپی شد."),()=>{box.hidden=false;box.select();say("متن کادر را دستی کپی کنید.")})};
