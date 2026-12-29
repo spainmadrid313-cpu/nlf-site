@@ -273,16 +273,17 @@ id:"Apa yang pernah Anda dengar tentang hal ini dalam budaya dan keyakinan Anda?
 tr:"Kendi kültürünüzde ve inancınızda bu konu hakkında neler duydunuz?",
 ur:"آپ نے اپنی ثقافت اور عقیدے میں اس موضوع کے بارے میں کیا سنا ہے؟",
 fa:"شما در فرهنگ و باور خودتان دربارهٔ این موضوع چه شنیده‌اید؟"};
+const MAIL={ar:"بريدك الإلكتروني (اختياري، لا يُنشر)",en:"Your email (optional, not published)",zh:"您的电子邮箱（选填，不公开）",es:"Su correo (opcional, no se publica)",hi:"आपका ईमेल (वैकल्पिक, प्रकाशित नहीं होगा)",fr:"Votre e-mail (facultatif, non publié)",pt:"O seu e-mail (opcional, não publicado)",ru:"Ваш e-mail (необязательно, не публикуется)",id:"Email Anda (opsional, tidak ditampilkan)",tr:"E-postanız (isteğe bağlı, yayımlanmaz)",ur:"آپ کا ای میل (اختیاری، شائع نہیں ہوگا)",fa:"ایمیل شما (اختیاری، منتشر نمی‌شود)"};
 // کادر نظر: open=باز از اول، about=عنوان مطلبی که درباره‌اش نظر داده می‌شود
 function sayBox(open,about){
   const c=L[cur].c,wrap=el("section","say"),box=el("div","in"),head=el("button","sh"),f=el("form");wrap.id="say";head.type="button";
   head.append(el("b","","💬 "+WRITE[cur]),el("span","",about||c[1]));f.hidden=!open;head.onclick=()=>{f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
   const field=(n,tag,ph,max,req)=>{const e=el(tag);e.id=n;e.placeholder=ph;e.setAttribute("aria-label",ph);e.maxLength=max;e.required=req;if(tag==="textarea")e.rows=4;e.value=draft[n]||"";e.oninput=()=>draft[n]=e.value;f.append(e);return e};
   const hp=el("input");hp.tabIndex=-1;hp.autocomplete="off";hp.style.display="none";f.append(hp);
-  const msg=field("msg","textarea",c[4],2000,true),name=field("name","input",c[2],60,true),country=field("country","input",c[3],60,false);
+  const msg=field("msg","textarea",c[4],2000,true),name=field("name","input",c[2],60,true),country=field("country","input",c[3],60,false),mail=field("mail","input",MAIL[cur],120,false);mail.type="email";mail.dir="auto";mail.autocomplete="email";
   const b=el("button","btn","✉️ "+c[5]),st=el("p");st.setAttribute("role","status");f.append(b,st);
   f.onsubmit=async e=>{e.preventDefault();if(!name.value.trim()||!msg.value.trim()||hp.value)return;b.disabled=true;
-    try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")"+(about?" - "+about:""),name:name.value,country:country.value,message:msg.value,page:location.href}).forEach(([k,v])=>d.append(k,v));
+    try{const {key}=await getJSON("config.json");if(!key)throw 0;const d=new FormData();Object.entries({access_key:key,subject:"نظر جدید nlf.ir ("+cur+")"+(about?" - "+about:""),name:name.value,country:country.value,message:msg.value,page:location.href,...(mail.value.trim()?{email:mail.value.trim()}:{})}).forEach(([k,v])=>d.append(k,v));
       const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});if(!(await r.json()).success)throw 0;f.reset();for(const k in draft)delete draft[k];st.textContent=c[6]}
     catch(x){st.textContent=c[7]}b.disabled=false};
   if(open&&about){const q=el("p","ask","🤝 "+ASK[cur]);box.append(head,q,f)}else box.append(head,f);
